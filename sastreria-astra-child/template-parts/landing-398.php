@@ -12,6 +12,7 @@ defined( 'ABSPATH' ) || exit;
 $args     = isset( $args ) && is_array( $args ) ? $args : array();
 $embedded = ! empty( $args['embedded'] );
 $url_wa   = sastreria_url_whatsapp();
+$url_catalogo = 'https://sastreria.xyz/wp-content/uploads/2026/12/Catalogo_Sastreria_398_PDFs.pdf';
 
 $especificaciones = array(
 	'Formato'            => 'PDF',
@@ -149,11 +150,26 @@ $faq = array(
 	<!-- ============================== QUÉ INCLUYE ============================== -->
 	<section class="sas-section" id="contenido">
 		<div class="sas-wrap">
-			<header class="sas-head">
-				<p class="sas-eyebrow">01 — Contenido</p>
+			<header class="sas-head sas-head--with-cta">
+				<p class="sas-eyebrow">01 - Contenido</p>
 				<h2 class="sas-h2">Todo lo que recibes</h2>
 				<p class="sas-sub">Un pack pensado para coser sin depender de patrones sueltos: todo el catálogo en un solo ZIP, con cada diseño y cada talla en su archivo.</p>
 			</header>
+
+			<div class="sas-section-cta sas-section-cta--top">
+				<?php
+				echo sastreria_boton( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					'Ver catálogo en PDF',
+					array(
+						'url'    => $url_catalogo,
+						'estilo' => 'primary',
+						'icono'  => 'docs',
+						'target' => '_blank',
+						'rel'    => 'noopener',
+					)
+				);
+				?>
+			</div>
 
 			<div class="sas-cards">
 				<article class="sas-card">
@@ -189,6 +205,21 @@ $faq = array(
 			</div>
 
 			<p class="sas-prose">Ideal si coses para ti, para tu familia o para vender. También es una base completa para talleres, academias y emprendimientos de moda que necesitan un catálogo amplio de patrones en un solo lugar.</p>
+
+			<div class="sas-section-cta">
+				<?php
+				echo sastreria_boton( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					'Ver catálogo en PDF',
+					array(
+						'url'    => $url_catalogo,
+						'estilo' => 'primary',
+						'icono'  => 'docs',
+						'target' => '_blank',
+						'rel'    => 'noopener',
+					)
+				);
+				?>
+			</div>
 
 			<aside class="sas-cta-band">
 				<div class="sas-cta-band__copy">

@@ -3,7 +3,7 @@ Contributors: sastreria
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.6.1
+Stable tag: 1.8.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Tags: custom-page-template, woocommerce, one-column
@@ -29,6 +29,12 @@ Incluye:
 4. Crea una página y asígnale la plantilla "Sastrería 398 — Landing".
 
 == Changelog ==
+
+= 1.8.0 =
+* Segundo botón de catálogo bajo la introducción y botones de catálogo en azul.
+
+= 1.7.0 =
+* Botón centrado para ver el catálogo en PDF en la sección Contenido.
 
 = 1.6.1 =
 * Se retiró la mención a la escala en la configuración de la impresora.

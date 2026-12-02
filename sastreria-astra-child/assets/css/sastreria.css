@@ -268,6 +268,21 @@ body.sas-landing-page .entry-header {
 	color: #3d4553;
 }
 
+.sas-section-cta {
+	display: flex;
+	justify-content: center;
+	margin-top: 1.5rem;
+}
+
+.sas-head--with-cta {
+	margin-bottom: 1.25rem;
+}
+
+.sas-section-cta--top {
+	margin-top: 0;
+	margin-bottom: 2rem;
+}
+
 .sas-fineprint {
 	margin-top: 0.85rem;
 	font-size: 0.83rem;
@@ -1482,6 +1497,10 @@ body.sas-landing-page .entry-header {
 	}
 
 	.sas-actions .sas-btn {
+		width: 100%;
+	}
+
+	.sas-section-cta .sas-btn {
 		width: 100%;
 	}
 

@@ -1,0 +1,19 @@
+/*
+Theme Name:   Sastrería 398 — Astra Child
+Theme URI:    https://sastreria.xyz/
+Description:  Tema hijo de Astra para la landing del pack de 398 patrones de costura en PDF. Incluye plantilla de página a ancho completo, shortcode, botones de compra y botón flotante de WhatsApp.
+Author:       Sastreria.xyz
+Author URI:   https://sastreria.xyz/
+Template:     astra
+Version:      1.6.1
+Requires at least: 6.0
+Tested up to: 6.8
+Requires PHP: 7.4
+License:      GNU General Public License v2 or later
+License URI:  http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain:  sastreria-child
+Tags:         custom-page-template, woocommerce, one-column
+*/
+
+/* Los estilos del tema están en assets/css/global.css y assets/css/sastreria.css.
+   Este archivo solo declara el tema hijo para que WordPress lo reconozca. */

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 560" width="420" height="560" role="img" aria-labelledby="bolso-t bolso-d">
+  <title id="bolso-t">Diagrama técnico de un bolso de mano con solapa y asa</title>
+  <desc id="bolso-d">Pieza de bolso sobre cuadrícula con línea de hilo, costuras y cotas de ancho y alto.</desc>
+  <defs>
+    <pattern id="cuadricula" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0v20" fill="none" stroke="#E1D9C9" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+  <rect width="420" height="560" fill="#F7F4EE"/>
+  <rect width="420" height="560" fill="url(#cuadricula)"/>
+
+  <!-- asa -->
+  <path d="M158 168 C158 96 262 96 262 168" fill="none" stroke="#241F1A" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M158 168 C158 96 262 96 262 168" fill="none" stroke="#F7F4EE" stroke-width="1.6" stroke-dasharray="5 4"/>
+
+  <!-- cuerpo -->
+  <rect x="104" y="168" width="212" height="236" rx="10" fill="none" stroke="#241F1A" stroke-width="1.7"/>
+
+  <!-- solapa -->
+  <path d="M104 168H316V206C316 240 272 266 210 266C148 266 104 240 104 206Z" fill="none" stroke="#241F1A" stroke-width="1.4"/>
+  <path d="M120 184H300V204C300 230 264 250 210 250C156 250 120 230 120 204Z" fill="none" stroke="#241F1A" stroke-width="0.7" stroke-dasharray="4 4"/>
+
+  <!-- costuras y fuelle -->
+  <rect x="120" y="184" width="180" height="204" rx="6" fill="none" stroke="#241F1A" stroke-width="0.7" stroke-dasharray="4 4"/>
+  <path d="M130 184v204M290 184v204" fill="none" stroke="#241F1A" stroke-width="0.6" stroke-dasharray="3 4"/>
+  <path d="M130 372H290" fill="none" stroke="#241F1A" stroke-width="0.6" stroke-dasharray="3 4"/>
+
+  <!-- broche -->
+  <rect x="202" y="252" width="16" height="12" rx="3" fill="none" stroke="#241F1A" stroke-width="1.2"/>
+
+  <!-- piquetes -->
+  <g stroke="#241F1A" stroke-width="1.1">
+    <path d="M158 160v16M262 160v16"/>
+    <path d="M104 300h10M316 300h10"/>
+  </g>
+
+  <!-- línea de hilo -->
+  <g stroke="#B4552D" stroke-width="1.1" fill="#B4552D">
+    <path d="M210 300v70"/>
+    <path d="M210 288l-5 13h10zM210 382l-5-13h10z" stroke="none"/>
+  </g>
+  <text x="199" y="332" fill="#B4552D" font-family="Inter, 'Segoe UI', sans-serif" font-size="7" letter-spacing="1.1" text-anchor="middle" transform="rotate(-90 199 332)">HILO</text>
+
+  <!-- cotas -->
+  <g stroke="#8A8174" stroke-width="0.8" fill="none">
+    <path d="M68 168v236M63 168h10M63 404h10"/>
+    <path d="M104 434h212M104 429v10M316 429v10"/>
+  </g>
+  <text x="57" y="290" fill="#8A8174" font-family="Inter, 'Segoe UI', sans-serif" font-size="9" text-anchor="middle" transform="rotate(-90 57 290)">28 cm</text>
+  <text x="210" y="452" fill="#8A8174" font-family="Inter, 'Segoe UI', sans-serif" font-size="9" text-anchor="middle">32 cm</text>
+
+  <!-- rótulos -->
+  <text x="24" y="32" fill="#241F1A" font-family="Inter, 'Segoe UI', sans-serif" font-size="10" font-weight="700" letter-spacing="1.6">BOLSO DE MANO</text>
+  <text x="24" y="47" fill="#8A8174" font-family="Inter, 'Segoe UI', sans-serif" font-size="7.5" letter-spacing="1.1">TALLA ÚNICA · ESCALA 1:5</text>
+  <text x="396" y="32" fill="#8A8174" font-family="Inter, 'Segoe UI', sans-serif" font-size="8" text-anchor="end" letter-spacing="1.2">04 / 06</text>
+  <text x="24" y="548" fill="#8A8174" font-family="Inter, 'Segoe UI', sans-serif" font-size="7.5" letter-spacing="1.2">SASTRERIA.XYZ</text>
+</svg>

@@ -1,0 +1,1562 @@
+/* ============================================================
+   Sastrería 398 — Landing
+   Prefijo sas- para no tocar los estilos de Astra.
+   ============================================================ */
+
+html {
+	scroll-behavior: smooth;
+}
+
+/* Contenedores de Astra a ancho completo cuando se usa la plantilla. */
+body.sas-landing-page #content.site-content > .ast-container {
+	max-width: none;
+	padding-left: 0;
+	padding-right: 0;
+	display: block;
+}
+
+/* Refuerzo por si Astra anida el contenedor de otra forma. */
+body.sas-landing-page #content .ast-container {
+	max-width: none;
+	padding-left: 0;
+	padding-right: 0;
+}
+
+body.sas-landing-page .site-content {
+	margin-top: 0;
+	margin-bottom: 0;
+}
+
+body.sas-landing-page #primary {
+	width: 100%;
+	margin: 0;
+}
+
+/* La landing trae su propio encabezado: sin breadcrumbs ni banner de Astra. */
+body.sas-landing-page .ast-breadcrumbs-wrapper,
+body.sas-landing-page .ast-single-entry-banner,
+body.sas-landing-page .entry-header {
+	display: none;
+}
+
+/* ── Tokens ────────────────────────────────────────────────── */
+:root {
+	--sas-navy: #0a1220;
+	--sas-navy-2: #0e1a2c;
+	--sas-navy-3: #13233b;
+	--sas-cobalt: #276cf5;
+	--sas-cobalt-2: #5d8cff;
+	--sas-cobalt-ink: #1e5bda;
+	--sas-cream: #f7f4ee;
+	--sas-paper: #efeae0;
+	--sas-ink: #161b24;
+	--sas-muted: #5b6475;
+	--sas-line: #dcd5c7;
+	--sas-line-dark: rgba(255, 255, 255, 0.14);
+	--sas-serif: "Fraunces", Georgia, "Times New Roman", serif;
+	--sas-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+	--sas-radio: 18px;
+	--sas-ease: cubic-bezier(0.2, 0, 0, 1);
+	--sas-max: 1180px;
+}
+
+.sas-landing {
+	background: var(--sas-cream);
+	color: var(--sas-ink);
+	font-family: var(--sas-sans);
+	font-size: 1.0625rem;
+	line-height: 1.65;
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+	overflow-x: clip;
+}
+
+.sas-landing *,
+.sas-landing *::before,
+.sas-landing *::after {
+	box-sizing: border-box;
+}
+
+.sas-landing h1,
+.sas-landing h2,
+.sas-landing h3,
+.sas-landing h4,
+.sas-landing p,
+.sas-landing ul,
+.sas-landing ol,
+.sas-landing li,
+.sas-landing figure,
+.sas-landing blockquote {
+	margin: 0;
+	padding: 0;
+}
+
+.sas-landing ul,
+.sas-landing ol {
+	list-style: none;
+}
+
+.sas-landing a {
+	text-decoration: none;
+}
+
+/* Solo los enlaces de texto heredan el color. Los botones conservan el suyo. */
+.sas-landing a:not(.sas-btn):not(.sas-link-wa) {
+	color: inherit;
+}
+
+.sas-landing img {
+	max-width: 100%;
+	height: auto;
+}
+
+.sas-landing ::selection {
+	background: rgba(39, 108, 245, 0.22);
+}
+
+.sas-landing :focus-visible {
+	outline: 3px solid var(--sas-cobalt);
+	outline-offset: 3px;
+}
+
+.sas-icon {
+	width: 1em;
+	height: 1em;
+	display: inline-block;
+	vertical-align: -0.125em;
+	flex: none;
+}
+
+.sas-icon-wa {
+	width: 1.15em;
+	height: 1.15em;
+	display: inline-block;
+	vertical-align: -0.175em;
+	flex: none;
+}
+
+/* ── Layout ────────────────────────────────────────────────── */
+.sas-wrap {
+	width: 100%;
+	max-width: var(--sas-max);
+	margin-inline: auto;
+	padding-inline: clamp(1.15rem, 4vw, 3rem);
+}
+
+.sas-wrap--narrow {
+	max-width: 900px;
+}
+
+/* Los hijos de grid deben poder encogerse: tablas y árboles tienen scroll propio. */
+.sas-split > *,
+.sas-cards > *,
+.sas-profiles > *,
+.sas-steps > *,
+.sas-stats__grid > * {
+	min-width: 0;
+}
+
+.sas-table-wrap,
+.sas-tree {
+	max-width: 100%;
+}
+
+.sas-section {
+	padding-block: clamp(3.5rem, 7vw, 6.5rem);
+	scroll-margin-top: 90px;
+}
+
+.sas-section--paper {
+	background: var(--sas-paper);
+	border-block: 1px solid var(--sas-line);
+}
+
+.sas-section--dark {
+	position: relative;
+	overflow: hidden;
+	background:
+		radial-gradient(900px 420px at 88% -10%, rgba(39, 108, 245, 0.28), transparent 62%),
+		linear-gradient(180deg, #0a1220, #0d1728);
+	background-color: var(--sas-navy);
+	color: #ffffff;
+}
+
+.sas-section--dark::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background-image: url("../img/trama-tecnica.svg");
+	background-size: 240px 240px;
+	opacity: 0.35;
+	pointer-events: none;
+}
+
+.sas-section--dark > .sas-wrap {
+	position: relative;
+	z-index: 1;
+}
+
+/* ── Tipografía ────────────────────────────────────────────── */
+.sas-eyebrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.6rem;
+	font-size: 0.72rem;
+	font-weight: 600;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	color: var(--sas-cobalt-ink);
+}
+
+.sas-eyebrow::before {
+	content: "";
+	width: 28px;
+	height: 1px;
+	background: currentColor;
+	opacity: 0.65;
+}
+
+.sas-eyebrow--light {
+	color: #9dbcff;
+}
+
+.sas-h2 {
+	margin-top: 0.85rem;
+	font-family: var(--sas-serif);
+	font-size: clamp(1.9rem, 3.6vw, 3rem);
+	font-weight: 600;
+	line-height: 1.08;
+	letter-spacing: -0.025em;
+	color: var(--sas-ink);
+}
+
+.sas-section--dark .sas-h2 {
+	color: #ffffff;
+}
+
+.sas-sub {
+	margin-top: 0.9rem;
+	max-width: 62ch;
+	color: var(--sas-muted);
+}
+
+.sas-section--dark .sas-sub {
+	color: rgba(255, 255, 255, 0.66);
+}
+
+.sas-head {
+	max-width: 760px;
+	margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.sas-count {
+	display: inline-block;
+	padding: 0.1em 0.45em;
+	border-radius: 999px;
+	background: rgba(39, 108, 245, 0.1);
+	color: var(--sas-cobalt-ink);
+	font-family: var(--sas-sans);
+	font-size: 0.5em;
+	font-weight: 700;
+	vertical-align: 0.55em;
+	letter-spacing: 0;
+}
+
+.sas-prose {
+	margin-top: 1.9rem;
+	max-width: 72ch;
+	color: #3d4553;
+}
+
+.sas-fineprint {
+	margin-top: 0.85rem;
+	font-size: 0.83rem;
+	color: var(--sas-muted);
+}
+
+/* ── Botones ───────────────────────────────────────────────── */
+.sas-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.55rem;
+	min-height: 3.25rem;
+	padding: 0.85rem 1.7rem;
+	border: 1px solid transparent;
+	border-radius: 999px;
+	font-family: var(--sas-sans);
+	font-size: 0.9375rem;
+	font-weight: 600;
+	line-height: 1.1;
+	text-align: center;
+	cursor: pointer;
+	transition: transform 180ms var(--sas-ease), background-color 180ms ease, color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.sas-btn .sas-icon {
+	width: 1.1em;
+	height: 1.1em;
+	transition: transform 180ms var(--sas-ease);
+}
+
+.sas-btn:hover .sas-icon {
+	transform: translateX(2px);
+}
+
+.sas-btn--primary {
+	background: var(--sas-cobalt);
+	color: #ffffff;
+	box-shadow: 0 12px 30px -12px rgba(39, 108, 245, 0.85);
+}
+
+.sas-btn--primary:hover,
+.sas-btn--primary:focus {
+	background: #1e5bda;
+	color: #ffffff;
+	transform: translateY(-2px);
+}
+
+.sas-btn--ghost {
+	background: rgba(255, 255, 255, 0.04);
+	border-color: rgba(255, 255, 255, 0.28);
+	color: #ffffff;
+}
+
+.sas-btn--ghost:hover,
+.sas-btn--ghost:focus {
+	background: rgba(255, 255, 255, 0.1);
+	border-color: rgba(255, 255, 255, 0.5);
+	color: #ffffff;
+}
+
+.sas-btn--light {
+	background: #ffffff;
+	color: var(--sas-navy);
+}
+
+.sas-btn--light:hover,
+.sas-btn--light:focus {
+	background: #e8eeff;
+	color: var(--sas-navy);
+	transform: translateY(-2px);
+}
+
+.sas-btn--outline {
+	background: transparent;
+	border-color: var(--sas-line);
+	color: var(--sas-ink);
+}
+
+.sas-btn--outline:hover {
+	border-color: var(--sas-ink);
+	color: var(--sas-ink);
+}
+
+.sas-btn--lg {
+	min-height: 3.75rem;
+	padding-inline: 2.1rem;
+	font-size: 1rem;
+}
+
+.sas-btn--sm {
+	min-height: 2.65rem;
+	padding: 0.55rem 1.15rem;
+	font-size: 0.85rem;
+}
+
+/* Refuerzo: Astra define colores de enlaces y puede pisar los botones. */
+.sas-landing .sas-btn--primary,
+.sas-landing .sas-btn--primary:hover,
+.sas-landing .sas-btn--primary:focus {
+	color: #ffffff;
+}
+
+.sas-landing .sas-btn--ghost,
+.sas-landing .sas-btn--ghost:hover,
+.sas-landing .sas-btn--ghost:focus {
+	color: #ffffff;
+}
+
+.sas-landing .sas-btn--light,
+.sas-landing .sas-btn--light:hover,
+.sas-landing .sas-btn--light:focus {
+	color: var(--sas-navy);
+}
+
+.sas-landing .sas-btn--outline,
+.sas-landing .sas-btn--outline:hover {
+	color: var(--sas-ink);
+}
+
+.sas-landing a.sas-link-wa {
+	color: #12864a;
+}
+
+.sas-landing a.sas-link-wa:hover {
+	color: #0b6b3a;
+}
+
+.sas-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem;
+	margin-top: 1.9rem;
+}
+
+/* ── Hero ──────────────────────────────────────────────────── */
+.sas-hero {
+	position: relative;
+	overflow: hidden;
+	padding-block: clamp(3rem, 6vw, 5.5rem);
+	background:
+		radial-gradient(1100px 620px at 82% -12%, rgba(39, 108, 245, 0.32), transparent 60%),
+		radial-gradient(700px 420px at -10% 108%, rgba(39, 108, 245, 0.14), transparent 65%),
+		linear-gradient(180deg, #0a1220 0%, #0c1626 55%, #0a1220 100%);
+	background-color: var(--sas-navy);
+	color: #ffffff;
+}
+
+.sas-hero__lines {
+	position: absolute;
+	inset: 0;
+	background-image:
+		linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+	background-size: 64px 64px;
+	-webkit-mask-image: radial-gradient(72% 72% at 50% 24%, #000 25%, transparent 100%);
+	mask-image: radial-gradient(72% 72% at 50% 24%, #000 25%, transparent 100%);
+	pointer-events: none;
+}
+
+.sas-hero__inner {
+	position: relative;
+	z-index: 1;
+	display: grid;
+	grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+	align-items: center;
+	gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.sas-hero__title {
+	margin-top: 1.15rem;
+	font-family: var(--sas-serif);
+	font-size: clamp(2.55rem, 5vw, 4.2rem);
+	font-weight: 600;
+	line-height: 1.02;
+	letter-spacing: -0.035em;
+	color: #ffffff;
+}
+
+.sas-hero__title em {
+	font-style: italic;
+	font-weight: 500;
+	color: var(--sas-cobalt-2);
+}
+
+.sas-hero__claim {
+	margin-top: 1.2rem;
+	font-family: var(--sas-serif);
+	font-size: clamp(1.15rem, 1.9vw, 1.5rem);
+	font-weight: 500;
+	line-height: 1.25;
+	color: #ffffff;
+}
+
+.sas-hero__lead {
+	margin-top: 0.8rem;
+	max-width: 46ch;
+	color: rgba(255, 255, 255, 0.7);
+	font-size: 1rem;
+}
+
+.sas-ticks {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.55rem 1.2rem;
+	margin-top: 1.6rem;
+	max-width: 30rem;
+}
+
+.sas-ticks li {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	font-size: 0.88rem;
+	color: rgba(255, 255, 255, 0.88);
+}
+
+.sas-ticks .sas-icon {
+	width: 1rem;
+	height: 1rem;
+	color: var(--sas-cobalt-2);
+}
+
+.sas-hero__meta {
+	margin-top: 1.1rem;
+	font-size: 0.8rem;
+	letter-spacing: 0.02em;
+	color: rgba(255, 255, 255, 0.5);
+}
+
+/* Arte del hero: fichas de patrón apiladas */
+.sas-hero__art {
+	position: relative;
+	min-height: 510px;
+}
+
+.sas-hero__glow {
+	position: absolute;
+	inset: 8% 4% 4% 8%;
+	border-radius: 50%;
+	background: radial-gradient(closest-side, rgba(39, 108, 245, 0.45), transparent 78%);
+	filter: blur(48px);
+}
+
+.sas-sheet {
+	position: absolute;
+	background: var(--sas-cream);
+	border: 1px solid rgba(255, 255, 255, 0.55);
+	border-radius: 10px;
+	overflow: hidden;
+	box-shadow: 0 30px 60px -22px rgba(0, 0, 0, 0.85);
+}
+
+.sas-sheet img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.sas-sheet--a {
+	left: 5%;
+	top: 5%;
+	width: 56%;
+	z-index: 3;
+	transform: rotate(-7deg);
+}
+
+.sas-sheet--b {
+	right: 1%;
+	top: 0;
+	width: 48%;
+	z-index: 2;
+	transform: rotate(5deg);
+}
+
+.sas-sheet--c {
+	left: 27%;
+	bottom: 0;
+	width: 46%;
+	z-index: 1;
+	transform: rotate(12deg);
+}
+
+.sas-art-tag {
+	position: absolute;
+	left: 0;
+	bottom: 7%;
+	z-index: 4;
+	display: flex;
+	flex-direction: column;
+	gap: 0.1rem;
+	padding: 0.75rem 1rem;
+	border-radius: 12px;
+	background: var(--sas-cobalt);
+	color: #ffffff;
+	box-shadow: 0 18px 40px -12px rgba(39, 108, 245, 0.9);
+	transform: rotate(-3deg);
+}
+
+.sas-art-tag b {
+	font-family: var(--sas-serif);
+	font-size: 1.7rem;
+	font-weight: 600;
+	line-height: 1;
+}
+
+.sas-art-tag span {
+	font-size: 0.72rem;
+	letter-spacing: 0.04em;
+	opacity: 0.9;
+}
+
+/* ── Cifras ────────────────────────────────────────────────── */
+.sas-stats {
+	background: var(--sas-cream);
+	border-bottom: 1px solid var(--sas-line);
+}
+
+.sas-stats__grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.sas-stat {
+	padding: 1.7rem 1.2rem;
+	border-left: 1px solid var(--sas-line);
+}
+
+.sas-stat:first-child {
+	border-left: 0;
+	padding-left: 0;
+}
+
+.sas-stat b {
+	display: block;
+	font-family: var(--sas-serif);
+	font-size: clamp(1.7rem, 3vw, 2.5rem);
+	font-weight: 600;
+	line-height: 1;
+	letter-spacing: -0.02em;
+	color: var(--sas-ink);
+}
+
+.sas-stat span {
+	display: block;
+	margin-top: 0.5rem;
+	font-size: 0.76rem;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--sas-muted);
+}
+
+/* ── Tarjetas de contenido ─────────────────────────────────── */
+.sas-cards {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 1px;
+	background: var(--sas-line);
+	border: 1px solid var(--sas-line);
+	border-radius: var(--sas-radio);
+	overflow: hidden;
+}
+
+.sas-card {
+	padding: clamp(1.4rem, 3vw, 2rem);
+	background: var(--sas-cream);
+	transition: background-color 200ms ease;
+}
+
+.sas-card:hover {
+	background: #fffdf8;
+}
+
+.sas-card__icon {
+	display: grid;
+	place-items: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	margin-bottom: 1rem;
+	border-radius: 14px;
+	background: rgba(39, 108, 245, 0.09);
+	color: var(--sas-cobalt);
+}
+
+.sas-card__icon .sas-icon {
+	width: 1.35rem;
+	height: 1.35rem;
+}
+
+.sas-card h3 {
+	font-size: 1.03rem;
+	font-weight: 600;
+	line-height: 1.3;
+	letter-spacing: -0.01em;
+	color: var(--sas-ink);
+}
+
+.sas-card p {
+	margin-top: 0.4rem;
+	font-size: 0.92rem;
+	color: var(--sas-muted);
+}
+
+/* ── Banda de compra ───────────────────────────────────────── */
+.sas-cta-band {
+	position: relative;
+	overflow: hidden;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 1.5rem;
+	margin-top: clamp(2rem, 4vw, 3rem);
+	padding: clamp(1.6rem, 4vw, 2.6rem);
+	border-radius: calc(var(--sas-radio) + 6px);
+	background:
+		radial-gradient(420px 260px at 92% 8%, rgba(39, 108, 245, 0.45), transparent 70%),
+		linear-gradient(135deg, #0c1626, #13253f 62%, #0c1b33);
+	color: #ffffff;
+}
+
+.sas-cta-band::after {
+	content: "";
+	position: absolute;
+	right: -70px;
+	top: -70px;
+	width: 240px;
+	height: 240px;
+	border: 1px solid rgba(93, 140, 255, 0.35);
+	border-radius: 50%;
+	pointer-events: none;
+}
+
+.sas-cta-band__kicker {
+	font-size: 0.7rem;
+	font-weight: 600;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	color: #9dbcff;
+}
+
+.sas-cta-band__title {
+	margin-top: 0.45rem;
+	font-family: var(--sas-serif);
+	font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+	font-weight: 600;
+	line-height: 1.15;
+	letter-spacing: -0.02em;
+	color: #ffffff;
+}
+
+.sas-cta-band__text {
+	margin-top: 0.4rem;
+	font-size: 0.88rem;
+	color: rgba(255, 255, 255, 0.62);
+}
+
+.sas-cta-band .sas-btn {
+	position: relative;
+	z-index: 1;
+}
+
+/* ── Tablas ────────────────────────────────────────────────── */
+.sas-split {
+	display: grid;
+	grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+	align-items: start;
+	gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.sas-split--table {
+	align-items: center;
+}
+
+.sas-table-wrap {
+	overflow-x: auto;
+	border: 1px solid var(--sas-line);
+	border-radius: var(--sas-radio);
+	background: #fbf9f4;
+}
+
+.sas-table {
+	width: 100%;
+	min-width: 520px;
+	border-collapse: collapse;
+	font-size: 0.94rem;
+}
+
+.sas-table th,
+.sas-table td {
+	padding: 0.95rem 1.15rem;
+	text-align: left;
+	border-bottom: 1px solid var(--sas-line);
+	vertical-align: top;
+}
+
+.sas-table thead th {
+	font-size: 0.7rem;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--sas-muted);
+	background: var(--sas-paper);
+}
+
+.sas-table tbody tr:last-child td,
+.sas-table tbody tr:last-child th {
+	border-bottom: 0;
+}
+
+.sas-table tfoot td {
+	font-weight: 600;
+	background: rgba(39, 108, 245, 0.06);
+}
+
+.sas-table th[scope="col"]:not(:first-child),
+.sas-table td:not(:first-child) {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.sas-table--specs th {
+	width: 38%;
+	font-weight: 600;
+	color: #3d4553;
+	background: rgba(239, 234, 224, 0.55);
+}
+
+.sas-table--specs td {
+	text-align: left;
+	color: var(--sas-ink);
+}
+
+/* La columna de valores de la ficha técnica va a la izquierda. */
+.sas-table.sas-table--specs td {
+	text-align: left;
+	white-space: normal;
+	font-variant-numeric: normal;
+}
+
+.sas-table--specs th,
+.sas-table--specs td {
+	border-bottom: 1px solid var(--sas-line);
+}
+
+.sas-table--specs th[scope="row"] {
+	text-align: left;
+}
+
+/* ── Panel lateral ─────────────────────────────────────────── */
+.sas-panel {
+	padding: clamp(1.5rem, 3vw, 2rem);
+	border: 1px solid var(--sas-line);
+	border-radius: var(--sas-radio);
+	background: #fbf9f4;
+}
+
+.sas-panel__kicker {
+	font-size: 0.7rem;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--sas-cobalt-ink);
+}
+
+.sas-panel__list {
+	margin-top: 1rem;
+	display: grid;
+	gap: 0.9rem;
+}
+
+.sas-panel__list li {
+	display: flex;
+	align-items: baseline;
+	gap: 0.7rem;
+	padding-bottom: 0.9rem;
+	border-bottom: 1px dashed var(--sas-line);
+}
+
+.sas-panel__list li:last-child {
+	border-bottom: 0;
+	padding-bottom: 0;
+}
+
+.sas-panel__list b {
+	min-width: 5.6rem;
+	font-family: var(--sas-serif);
+	font-size: 1.35rem;
+	font-weight: 600;
+	line-height: 1;
+	color: var(--sas-ink);
+}
+
+.sas-panel__list span {
+	font-size: 0.88rem;
+	color: var(--sas-muted);
+}
+
+.sas-panel__note {
+	margin-top: 1.1rem;
+	font-size: 0.8rem;
+	color: var(--sas-muted);
+}
+
+.sas-panel--dark {
+	position: relative;
+	overflow: hidden;
+	border-color: transparent;
+	background:
+		linear-gradient(rgba(10, 18, 32, 0.92), rgba(10, 18, 32, 0.92)),
+		url("../img/trama-tecnica.svg");
+	background-color: var(--sas-navy);
+	color: #ffffff;
+}
+
+.sas-panel--dark .sas-panel__kicker {
+	color: #9dbcff;
+}
+
+.sas-panel__title {
+	margin-top: 0.6rem;
+	font-family: var(--sas-serif);
+	font-size: clamp(1.3rem, 2vw, 1.65rem);
+	font-weight: 600;
+	line-height: 1.15;
+	letter-spacing: -0.02em;
+}
+
+.sas-panel__text {
+	margin-top: 0.6rem;
+	font-size: 0.9rem;
+	color: rgba(255, 255, 255, 0.66);
+}
+
+.sas-panel__check {
+	margin-top: 1.2rem;
+	display: grid;
+	gap: 0.5rem;
+}
+
+.sas-panel__check li {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	font-size: 0.85rem;
+	color: rgba(255, 255, 255, 0.88);
+}
+
+.sas-panel__check .sas-icon {
+	width: 0.95rem;
+	height: 0.95rem;
+	color: var(--sas-cobalt-2);
+}
+
+/* ── Estructura de archivos ────────────────────────────────── */
+.sas-tree {
+	margin: 0;
+	padding: 1.4rem 1.5rem;
+	overflow-x: auto;
+	border-radius: var(--sas-radio);
+	background: var(--sas-navy);
+	color: #d7e3ff;
+	font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+	font-size: 0.8rem;
+	line-height: 1.85;
+	tab-size: 2;
+}
+
+.sas-tree code {
+	font-family: inherit;
+	font-size: inherit;
+	color: inherit;
+	background: none;
+	padding: 0;
+}
+
+.sas-notes {
+	display: grid;
+	gap: 0.75rem;
+}
+
+.sas-note {
+	padding: 1rem 1.15rem;
+	border: 1px solid var(--sas-line);
+	border-radius: 14px;
+	background: #fbf9f4;
+}
+
+.sas-note b {
+	display: block;
+	margin-bottom: 0.25rem;
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--sas-cobalt-ink);
+}
+
+.sas-note p {
+	font-size: 0.88rem;
+	color: var(--sas-muted);
+}
+
+/* ── Acordeones ────────────────────────────────────────────── */
+.sas-accs {
+	border-top: 1px solid var(--sas-line);
+}
+
+.sas-acc {
+	border-bottom: 1px solid var(--sas-line);
+}
+
+.sas-acc summary {
+	display: flex;
+	align-items: center;
+	gap: 0.9rem;
+	padding: 1.1rem 0.2rem;
+	list-style: none;
+	cursor: pointer;
+	font-size: 1rem;
+	font-weight: 600;
+	color: var(--sas-ink);
+	transition: color 160ms ease;
+}
+
+.sas-acc summary::-webkit-details-marker {
+	display: none;
+}
+
+.sas-acc summary::marker {
+	content: "";
+}
+
+.sas-acc summary:hover {
+	color: var(--sas-cobalt-ink);
+}
+
+.sas-acc summary:focus-visible {
+	outline-offset: -3px;
+}
+
+.sas-acc__name {
+	flex: 1;
+}
+
+.sas-acc__count {
+	padding: 0.18rem 0.6rem;
+	border-radius: 999px;
+	background: rgba(39, 108, 245, 0.08);
+	color: var(--sas-cobalt-ink);
+	font-size: 0.76rem;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+.sas-acc__chev {
+	width: 1.05rem;
+	height: 1.05rem;
+	color: var(--sas-muted);
+	transition: transform 200ms var(--sas-ease);
+}
+
+.sas-acc[open] .sas-acc__chev {
+	transform: rotate(180deg);
+}
+
+.sas-acc__body {
+	padding: 0 0.2rem 1.4rem;
+}
+
+.sas-acc__body p {
+	max-width: 72ch;
+	font-size: 0.94rem;
+	color: var(--sas-muted);
+}
+
+.sas-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.45rem;
+}
+
+.sas-chips li {
+	padding: 0.34rem 0.7rem;
+	border: 1px solid var(--sas-line);
+	border-radius: 999px;
+	background: #fbf9f4;
+	font-size: 0.83rem;
+	color: #3c4353;
+}
+
+.sas-acc--faq .sas-acc__name {
+	font-weight: 600;
+}
+
+/* ── Pasos ─────────────────────────────────────────────────── */
+.sas-steps {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 1rem;
+	counter-reset: sas-paso;
+}
+
+.sas-step {
+	padding: 1.4rem 1.3rem 1.3rem;
+	border: 1px solid var(--sas-line-dark);
+	border-radius: 14px;
+	background: rgba(255, 255, 255, 0.04);
+}
+
+.sas-step::before {
+	counter-increment: sas-paso;
+	content: counter(sas-paso, decimal-leading-zero);
+	display: block;
+	margin-bottom: 0.55rem;
+	font-family: var(--sas-serif);
+	font-size: 1.6rem;
+	font-weight: 600;
+	line-height: 1;
+	color: var(--sas-cobalt-2);
+}
+
+.sas-step p {
+	font-size: 0.92rem;
+	color: rgba(255, 255, 255, 0.82);
+}
+
+.sas-callout {
+	display: flex;
+	align-items: flex-start;
+	gap: 1rem;
+	margin-top: 1.5rem;
+	padding: 1.15rem 1.25rem;
+	border: 1px solid rgba(93, 140, 255, 0.35);
+	border-radius: 14px;
+	background: rgba(39, 108, 245, 0.12);
+}
+
+.sas-callout__icon {
+	display: grid;
+	place-items: center;
+	width: 2.4rem;
+	height: 2.4rem;
+	border-radius: 10px;
+	background: rgba(255, 255, 255, 0.1);
+	color: #ffffff;
+	flex: none;
+}
+
+.sas-callout b {
+	display: block;
+	font-size: 0.92rem;
+	color: #ffffff;
+}
+
+.sas-callout p {
+	margin-top: 0.2rem;
+	font-size: 0.85rem;
+	color: rgba(255, 255, 255, 0.66);
+}
+
+/* ── Perfiles ──────────────────────────────────────────────── */
+.sas-profiles {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 1rem;
+}
+
+.sas-profile {
+	padding: 1.35rem;
+	border: 1px solid var(--sas-line);
+	border-radius: 14px;
+	background: #fbf9f4;
+	transition: border-color 180ms ease, transform 180ms var(--sas-ease);
+}
+
+.sas-profile:hover {
+	border-color: var(--sas-line-strong, #c9c1b1);
+	transform: translateY(-2px);
+}
+
+.sas-profile__icon {
+	display: grid;
+	place-items: center;
+	width: 2.4rem;
+	height: 2.4rem;
+	margin-bottom: 0.85rem;
+	border-radius: 10px;
+	background: rgba(39, 108, 245, 0.09);
+	color: var(--sas-cobalt);
+}
+
+.sas-profile h3 {
+	font-size: 0.98rem;
+	font-weight: 600;
+	line-height: 1.3;
+	color: var(--sas-ink);
+}
+
+.sas-profile p {
+	margin-top: 0.35rem;
+	font-size: 0.88rem;
+	color: var(--sas-muted);
+}
+
+/* ── Enlace de WhatsApp en texto ───────────────────────────── */
+.sas-link-wa {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	font-weight: 600;
+	color: #12864a;
+	text-decoration: none;
+}
+
+.sas-link-wa .sas-icon-wa {
+	width: 1.15rem;
+	height: 1.15rem;
+	color: #25d366;
+}
+
+.sas-link-wa:hover {
+	color: #0b6b3a;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.sas-faq-wa {
+	margin-top: 1.5rem;
+}
+
+/* ── Cierre ────────────────────────────────────────────────── */
+.sas-final {
+	position: relative;
+	overflow: hidden;
+	padding-block: clamp(3.5rem, 7vw, 6rem);
+	background:
+		radial-gradient(900px 500px at 88% 0%, rgba(39, 108, 245, 0.34), transparent 60%),
+		linear-gradient(160deg, #0a1220 0%, #0e1c31 55%, #0a1220 100%);
+	background-color: var(--sas-navy);
+	color: #ffffff;
+}
+
+.sas-final::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background-image: url("../img/trama-tecnica.svg");
+	background-size: 240px 240px;
+	opacity: 0.3;
+	pointer-events: none;
+}
+
+.sas-final__art {
+	position: absolute;
+	right: clamp(-30px, 1vw, 60px);
+	top: 50%;
+	width: min(32vw, 360px);
+	transform: translateY(-50%) rotate(6deg);
+	border-radius: 10px;
+	overflow: hidden;
+	border: 1px solid rgba(255, 255, 255, 0.4);
+	box-shadow: 0 30px 60px -22px rgba(0, 0, 0, 0.85);
+	opacity: 0.9;
+}
+
+.sas-final__art img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.sas-final .sas-wrap {
+	position: relative;
+	z-index: 1;
+}
+
+.sas-final__copy {
+	max-width: 640px;
+}
+
+.sas-final__title {
+	margin-top: 0.9rem;
+	font-family: var(--sas-serif);
+	font-size: clamp(2rem, 4vw, 3.2rem);
+	font-weight: 600;
+	line-height: 1.06;
+	letter-spacing: -0.03em;
+	color: #ffffff;
+}
+
+.sas-final__lead {
+	margin-top: 1rem;
+	max-width: 48ch;
+	color: rgba(255, 255, 255, 0.7);
+}
+
+.sas-final__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.6rem 1.4rem;
+	margin-top: 1.6rem;
+}
+
+.sas-final__meta li {
+	display: flex;
+	align-items: center;
+	gap: 0.45rem;
+	font-size: 0.84rem;
+	color: rgba(255, 255, 255, 0.8);
+}
+
+.sas-final__meta .sas-icon {
+	width: 0.95rem;
+	height: 0.95rem;
+	color: var(--sas-cobalt-2);
+}
+
+/* ── Barra de compra fija ──────────────────────────────────── */
+.sas-sticky {
+	position: fixed;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 95;
+	display: none;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom));
+	border-top: 1px solid rgba(255, 255, 255, 0.12);
+	background: rgba(10, 18, 32, 0.96);
+	-webkit-backdrop-filter: blur(10px);
+	backdrop-filter: blur(10px);
+	transform: translateY(110%);
+	visibility: hidden;
+	transition: transform 280ms var(--sas-ease), visibility 280ms;
+}
+
+.sas-sticky.is-on {
+	transform: none;
+	visibility: visible;
+}
+
+.sas-sticky__texto {
+	display: flex;
+	flex-direction: column;
+	line-height: 1.25;
+	color: #ffffff;
+	min-width: 0;
+}
+
+.sas-sticky__texto strong {
+	font-size: 0.86rem;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.sas-sticky__texto span {
+	font-size: 0.72rem;
+	color: rgba(255, 255, 255, 0.6);
+	white-space: nowrap;
+}
+
+.sas-sticky__btn {
+	flex: none;
+}
+
+/* ── Shortcode embebido ────────────────────────────────────── */
+.sas-landing--embedded .sas-hero {
+	border-radius: 24px;
+}
+
+.sas-landing--embedded .sas-hero__inner {
+	padding-block: clamp(2.5rem, 5vw, 4rem);
+}
+
+.sas-landing--embedded .sas-hero__title {
+	font-size: clamp(2rem, 4vw, 3.2rem);
+}
+
+/* ── Responsive ────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+	.sas-hero__inner {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+		gap: 2rem;
+	}
+
+	.sas-hero__art {
+		min-height: 420px;
+	}
+
+	.sas-cards {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.sas-profiles {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.sas-steps {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.sas-final__art {
+		width: min(38vw, 300px);
+		opacity: 0.55;
+	}
+
+	.sas-split {
+		grid-template-columns: 1fr;
+	}
+
+	.sas-split--table {
+		align-items: start;
+	}
+}
+
+@media (max-width: 860px) {
+	.sas-hero__inner {
+		grid-template-columns: 1fr;
+	}
+
+	.sas-hero__art {
+		min-height: 380px;
+		margin-top: 0.5rem;
+	}
+
+	.sas-hero__title {
+		font-size: clamp(2.3rem, 8.5vw, 3.2rem);
+	}
+
+	.sas-sheet--a {
+		width: 52%;
+		left: 8%;
+	}
+
+	.sas-sheet--b {
+		width: 44%;
+		right: 4%;
+	}
+
+	.sas-sheet--c {
+		width: 42%;
+		left: 30%;
+	}
+
+	.sas-art-tag {
+		left: 2%;
+		bottom: 2%;
+	}
+
+	.sas-stats__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.sas-stat {
+		padding: 1.4rem 1rem;
+		border-left: 1px solid var(--sas-line);
+	}
+
+	.sas-stat:nth-child(odd) {
+		border-left: 0;
+		padding-left: 0;
+	}
+
+	.sas-stat:nth-child(-n + 2) {
+		border-bottom: 1px solid var(--sas-line);
+	}
+
+	.sas-cta-band {
+		grid-template-columns: 1fr;
+		align-items: start;
+	}
+
+	.sas-cta-band .sas-btn {
+		width: 100%;
+	}
+
+	.sas-sticky {
+		display: flex;
+	}
+
+	.sas-final__art {
+		display: none;
+	}
+}
+
+@media (max-width: 640px) {
+	.sas-landing {
+		font-size: 1rem;
+	}
+
+	.sas-section {
+		padding-block: 3rem;
+	}
+
+	.sas-cards,
+	.sas-profiles,
+	.sas-steps {
+		grid-template-columns: 1fr;
+	}
+
+	.sas-ticks {
+		grid-template-columns: 1fr;
+	}
+
+	.sas-actions {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.sas-actions .sas-btn {
+		width: 100%;
+	}
+
+	.sas-hero__art {
+		min-height: 320px;
+	}
+
+	.sas-hero__lead {
+		font-size: 0.96rem;
+	}
+
+	.sas-table {
+		min-width: 480px;
+		font-size: 0.88rem;
+	}
+
+	.sas-table th,
+	.sas-table td {
+		padding: 0.8rem 0.85rem;
+	}
+
+	.sas-panel__list b {
+		min-width: 4.6rem;
+		font-size: 1.2rem;
+	}
+
+	.sas-tree {
+		font-size: 0.72rem;
+		padding: 1.1rem;
+	}
+
+	.sas-acc summary {
+		padding: 0.95rem 0;
+	}
+
+	.sas-chips li {
+		font-size: 0.78rem;
+	}
+
+	.sas-final__meta {
+		flex-direction: column;
+		gap: 0.45rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	.sas-btn,
+	.sas-card,
+	.sas-profile,
+	.sas-acc__chev,
+	.sas-sticky {
+		transition: none;
+	}
+
+	.sas-btn:hover,
+	.sas-profile:hover,
+	.sas-btn:hover .sas-icon {
+		transform: none;
+	}
+}
+
+@media print {
+	.sas-sticky,
+	.sas-wa {
+		display: none !important;
+	}
+
+	.sas-section,
+	.sas-hero,
+	.sas-final {
+		background: #ffffff !important;
+		color: #000000 !important;
+	}
+}

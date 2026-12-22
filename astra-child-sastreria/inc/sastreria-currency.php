@@ -125,7 +125,8 @@ final class Sastreria_Currency {
 		add_action( 'init', array( $this, 'resolve' ), 20 );
 		add_action( 'wp', array( $this, 'resolve' ), 1 );
 
-		add_filter( 'woocommerce_currency', array( $this, 'filter_currency' ), 100 );
+		// Prioridad 999: debe ejecutarse después de WooPayments Multi-Currency (900).
+		add_filter( 'woocommerce_currency', array( $this, 'filter_currency' ), 999 );
 		add_filter( 'wc_get_price_decimals', array( $this, 'filter_price_decimals' ), 100 );
 
 		$price_filters = array(
@@ -464,3 +465,43 @@ function sastreria_init_currency_switcher() {
 	Sastreria_Currency::instance();
 }
 add_action( 'after_setup_theme', 'sastreria_init_currency_switcher', 20 );
+
+/**
+ * Compatibilidad con WooPayments Multi-Currency.
+ *
+ * El tema ya convierte precios, envíos y cupones a la moneda del visitante.
+ * Si WooPayments Multi-Currency también convierte (por geolocalización o por
+ * una moneda guardada en sesión), el precio se convierte dos veces:
+ * 35.000 COP -> 10,19 USD -> 0,00 USD. Neutralizamos su conversión y su
+ * cambio automático de moneda para que la única conversión sea la del tema.
+ *
+ * @return void
+ */
+function sastreria_compat_wcpay_multicurrency() {
+	if ( is_admin() && ! wp_doing_ajax() ) {
+		return;
+	}
+
+	if ( ! class_exists( 'WC_Payments_Features' ) && ! function_exists( 'WC_Payments_Multi_Currency' ) && ! class_exists( 'WCPay\\MultiCurrency\\MultiCurrency' ) ) {
+		return;
+	}
+
+	add_filter( 'wcpay_multi_currency_override_selected_currency', 'sastreria_wcpay_selected_currency_base' );
+	add_filter( 'wcpay_multi_currency_should_disable_currency_switching', '__return_true' );
+	add_filter( 'wcpay_multi_currency_should_convert_product_price', '__return_false' );
+	add_filter( 'wcpay_multi_currency_should_convert_shipping_amount', '__return_false' );
+	add_filter( 'wcpay_multi_currency_should_convert_coupon_amount', '__return_false' );
+	add_filter( 'wcpay_multi_currency_should_convert_coupon_min_max_amount', '__return_false' );
+}
+add_action( 'after_setup_theme', 'sastreria_compat_wcpay_multicurrency', 5 );
+
+/**
+ * Fuerza que WooPayments Multi-Currency trabaje con la moneda base de la tienda
+ * y no convierta importes por su cuenta.
+ *
+ * @param mixed $currency Moneda impuesta por WooPayments.
+ * @return string
+ */
+function sastreria_wcpay_selected_currency_base( $currency = false ) {
+	return sastreria_base_currency();
+}

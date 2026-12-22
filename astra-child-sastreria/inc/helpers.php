@@ -8,20 +8,30 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * URL de la ficha del producto en WooCommerce.
+ * URL de compra del Mega Paquete.
  *
- * Todos los botones de compra del tema apuntan aquí. Se puede cambiar con la
- * constante SASTRERIA_PRODUCTO_URL o con el filtro `sastreria_url_producto`.
+ * Todos los botones de compra del tema apuntan al checkout con el producto
+ * añadido (compra directa). Si WooCommerce no puede preparar esa URL, se usa
+ * la ficha del producto como respaldo. Se puede cambiar con el filtro
+ * `sastreria_url_producto` o con `sastreria_url_compra`.
  *
  * @return string
  */
 function sastreria_url_producto() {
-	$url = 'https://sastreria.xyz/producto/sastreria-completa-398-patrones-de-costura-en-pdf-73-disenos-y-tallas-xs-xxl/';
+	$url = '';
 
-	if ( defined( 'SASTRERIA_PRODUCTO_URL' ) && SASTRERIA_PRODUCTO_URL ) {
-		$url = SASTRERIA_PRODUCTO_URL;
-	} elseif ( function_exists( 'sastreria_get_product_url' ) ) {
-		$url = sastreria_get_product_url();
+	if ( function_exists( 'sastreria_url_compra' ) ) {
+		$url = sastreria_url_compra();
+	}
+
+	if ( '' === $url ) {
+		$url = 'https://sastreria.xyz/producto/sastreria-completa-398-patrones-de-costura-en-pdf-73-disenos-y-tallas-xs-xxl/';
+
+		if ( defined( 'SASTRERIA_PRODUCTO_URL' ) && SASTRERIA_PRODUCTO_URL ) {
+			$url = SASTRERIA_PRODUCTO_URL;
+		} elseif ( function_exists( 'sastreria_get_product_url' ) ) {
+			$url = sastreria_get_product_url();
+		}
 	}
 
 	return esc_url( apply_filters( 'sastreria_url_producto', $url ) );

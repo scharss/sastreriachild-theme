@@ -17,6 +17,13 @@ catálogo de los **73 diseños**.
 - **Precio real de WooCommerce**: toma el producto del Mega Paquete (autodetección
   por ID 7652, SKU `SAST-398-PDF` o slug) y lo muestra en la moneda del visitante:
   **COP en Colombia** y **USD fuera de Colombia**.
+- **Compra directa**: los botones “Comprar el Mega Paquete” añaden el producto al
+  carrito (cantidad 1) y redirigen directamente al formulario de pago, sin pasar
+  por la ficha del producto.
+- **Compatible con WooPayments Multi-Currency**: si ese módulo está activo, el
+  tema neutraliza su conversión y su cambio automático de moneda para evitar la
+  doble conversión (35.000 COP → 10,19 USD → 0,00 USD). La única conversión es
+  la del tema.
 - **Moneda por país en toda la tienda**: moneda, productos, carrito, pedido,
   envíos y cupones fijos, con tasas Yahoo → er-api → Google, caché, tasa manual y
   moneda de respaldo. País por IP del servidor y respaldo por país del navegador

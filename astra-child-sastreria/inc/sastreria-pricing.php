@@ -261,4 +261,88 @@ function sastreria_get_price( $currency = null ) {
 	);
 }
 
+/**
+ * URL de compra directa: añade el Mega Paquete al carrito y lleva al checkout.
+ *
+ * Si WooCommerce no está disponible o no se detecta el producto, devuelve
+ * cadena vacía para que se use la URL de la ficha como respaldo.
+ *
+ * @return string
+ */
+function sastreria_url_compra() {
+	$product_id = sastreria_get_pricing_product_id();
+	$url        = '';
+
+	if ( $product_id && function_exists( 'wc_get_checkout_url' ) ) {
+		$checkout = wc_get_checkout_url();
+		if ( $checkout ) {
+			$url = add_query_arg(
+				array(
+					'add-to-cart'        => $product_id,
+					'quantity'           => 1,
+					'sastreria_checkout' => 1,
+				),
+				$checkout
+			);
+		}
+	}
+
+	/**
+	 * Permite cambiar la URL de compra directa (por ejemplo, devolver la ficha
+	 * del producto para desactivar el checkout directo).
+	 *
+	 * @param string $url        URL de checkout con add-to-cart.
+	 * @param int    $product_id ID del producto del Mega Paquete.
+	 */
+	return (string) apply_filters( 'sastreria_url_compra', $url, $product_id );
+}
+
+/**
+ * Procesa los botones "Comprar" del tema: deja el Mega Paquete en el carrito
+ * (cantidad 1) y redirige al formulario de pago sin pasar por la ficha.
+ *
+ * Solo actúa cuando la URL trae `sastreria_checkout=1`; el resto de enlaces
+ * add-to-cart de la tienda siguen su comportamiento normal.
+ *
+ * @return void
+ */
+function sastreria_checkout_directo() {
+	if ( is_admin() || ! isset( $_GET['sastreria_checkout'], $_GET['add-to-cart'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		return;
+	}
+	if ( ! function_exists( 'WC' ) || ! WC()->cart || ! function_exists( 'wc_get_checkout_url' ) ) {
+		return;
+	}
+
+	$product_id = absint( wp_unslash( $_GET['add-to-cart'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	$product    = $product_id ? wc_get_product( $product_id ) : false;
+	$fallback   = sastreria_get_product_url();
+
+	if ( ! $product || ! $product->is_purchasable() || ! $product->is_in_stock() ) {
+		wp_safe_redirect( $fallback );
+		exit;
+	}
+
+	if ( function_exists( 'wc_nocache_headers' ) ) {
+		wc_nocache_headers();
+	}
+
+	$cart_id = WC()->cart->generate_cart_id( $product_id );
+	$key     = WC()->cart->find_product_in_cart( $cart_id );
+
+	if ( $key ) {
+		WC()->cart->set_quantity( $key, 1, false );
+	} else {
+		$added = WC()->cart->add_to_cart( $product_id, 1 );
+		if ( ! $added ) {
+			wp_safe_redirect( $fallback );
+			exit;
+		}
+	}
+
+	wp_safe_redirect( wc_get_checkout_url() );
+	exit;
+}
+add_action( 'wp_loaded', 'sastreria_checkout_directo', 15 );
+
 require_once __DIR__ . '/sastreria-admin.php';

@@ -14,6 +14,8 @@ Tema hijo de [Astra](https://wpastra.com/) para [Sastreria.xyz](https://sastreri
 - **Portada automática** con hero oscuro, collage de 9 bocetos reales, precio en la moneda del visitante y botones de compra.
 - **02 - Catálogo**: 73 diseños con su boceto real, búsqueda, filtros por categoría y modal con frente y espalda cuando está disponible.
 - **Precio real de WooCommerce**: detecta el producto del Mega Paquete (ID 7652, SKU `SAST-398-PDF` o slug) y lo muestra en **COP para Colombia** y **USD para el resto del mundo**.
+- **Compra directa**: los botones “Comprar el Mega Paquete” añaden el producto al carrito y redirigen directamente al formulario de pago.
+- **Compatible con WooPayments Multi-Currency**: neutraliza su conversión para evitar la doble conversión de precios (35.000 COP → 10,19 USD → 0,00 USD).
 - **Moneda por país en toda la tienda**: productos, carrito, pedido, envíos y cupones, con tasas Yahoo → er-api → Google, caché, tasa manual y moneda de respaldo.
 - **Menú de administración “Sastrería”**: producto, monedas, tasas y estado de pasarelas frente a USD.
 - **Menús de WordPress** para navegación principal, lateral móvil y pie.

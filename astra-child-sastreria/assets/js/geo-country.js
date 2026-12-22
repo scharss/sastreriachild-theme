@@ -18,6 +18,11 @@
     return;
   }
 
+  // Override local de pruebas (?sastreria_pais=US): no detectar ni recargar.
+  if (config.forced && /^[A-Z]{2}$/.test(String(config.forced).toUpperCase())) {
+    return;
+  }
+
   var cookieName = config.cookieName;
   var endpoints = config.endpoints;
   var resolvedCountry = String(config.country || '').toUpperCase();

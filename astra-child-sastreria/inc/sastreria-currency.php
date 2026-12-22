@@ -65,6 +65,69 @@ function sastreria_geolocate_country() {
 }
 
 /**
+ * ¿Estamos en un entorno local de desarrollo? (localhost, 127.0.0.1, .local,
+ * o entorno WordPress "local"/"development"). El override de país solo se
+ * permite aquí; en producción nunca se acepta.
+ *
+ * @return bool
+ */
+function sastreria_is_local_env() {
+	$host = isset( $_SERVER['HTTP_HOST'] ) ? strtolower( (string) $_SERVER['HTTP_HOST'] ) : '';
+	$host = preg_replace( '/:\d+$/', '', $host );
+	$local = in_array( $host, array( 'localhost', '127.0.0.1', '::1', '[::1]' ), true )
+		|| '.local' === substr( $host, -6 )
+		|| '.localhost' === substr( $host, -10 );
+
+	if ( ! $local && function_exists( 'wp_get_environment_type' ) ) {
+		$local = in_array( wp_get_environment_type(), array( 'local', 'development' ), true );
+	}
+
+	return (bool) apply_filters( 'sastreria_permite_pais_forzado', $local );
+}
+
+/**
+ * País forzado para pruebas locales (por ejemplo con una VPN que no tuneliza
+ * las peticiones del navegador). Solo funciona en entorno local.
+ *
+ * Uso: ?sastreria_pais=US  (guarda cookie 2 horas)  |  ?sastreria_pais=auto para volver a la detección normal.
+ *
+ * @return string Código ISO-2 o cadena vacía.
+ */
+function sastreria_get_forced_country() {
+	if ( ! sastreria_is_local_env() ) {
+		return '';
+	}
+
+	$name = 'sastreria_pais_forzado';
+	$code = '';
+
+	if ( isset( $_GET['sastreria_pais'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$raw = strtoupper( sanitize_text_field( wp_unslash( $_GET['sastreria_pais'] ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		if ( in_array( $raw, array( '', 'AUTO', 'OFF' ), true ) ) {
+			if ( ! headers_sent() ) {
+				setcookie( $name, '', time() - HOUR_IN_SECONDS, '/' );
+			}
+			unset( $_COOKIE[ $name ] );
+			return '';
+		}
+		if ( preg_match( '/^[A-Z]{2}$/', $raw ) && ! in_array( $raw, array( 'XX', 'T1' ), true ) ) {
+			$code = $raw;
+			if ( ! headers_sent() ) {
+				setcookie( $name, $code, time() + 2 * HOUR_IN_SECONDS, '/' );
+			}
+			$_COOKIE[ $name ] = $code;
+		}
+	} elseif ( isset( $_COOKIE[ $name ] ) ) {
+		$raw = strtoupper( sanitize_text_field( wp_unslash( $_COOKIE[ $name ] ) ) );
+		if ( preg_match( '/^[A-Z]{2}$/', $raw ) && ! in_array( $raw, array( 'XX', 'T1' ), true ) ) {
+			$code = $raw;
+		}
+	}
+
+	return $code;
+}
+
+/**
  * Resuelve y aplica la moneda del visitante.
  */
 final class Sastreria_Currency {
@@ -158,6 +221,14 @@ final class Sastreria_Currency {
 		if ( sastreria_is_admin_context() ) {
 			$this->country  = '';
 			$this->currency = sastreria_base_currency();
+			return;
+		}
+
+		// Override de pruebas locales (?sastreria_pais=US). En producción no aplica.
+		$forced_country = sastreria_get_forced_country();
+		if ( '' !== $forced_country ) {
+			$this->country  = $forced_country;
+			$this->currency = sastreria_currency_for_country( $forced_country );
 			return;
 		}
 

@@ -1085,14 +1085,11 @@
       "categoria_label": "Juguetes",
       "tallas": "Única",
       "vistas": {
-        "frente": true,
+        "frente": false,
         "espalda": false
       },
       "imagenes": {
-        "frente": {
-          "claro": "frente.svg",
-          "oscuro": "frente_oscuro.svg"
-        },
+        "frente": null,
         "espalda": null
       }
     },

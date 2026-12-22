@@ -3,7 +3,7 @@ Contributors: sastreria
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Tags: custom-page-template, woocommerce, one-column
@@ -33,6 +33,9 @@ Incluye:
 5. Ajusta las monedas y tasas en el menú Sastrería del administrador.
 
 == Changelog ==
+
+= 1.0.3 =
+* Se ocultó la imagen de "Mascota de peluche" en el catálogo; su ficha se mantiene sin imagen.
 
 = 1.0.2 =
 * Detección de país del navegador más resistente: más fuentes de geolocalización y revalidación al volver a la pestaña o cambiar de VPN, para que el checkout mantenga la moneda del visitante (USD fuera de Colombia).

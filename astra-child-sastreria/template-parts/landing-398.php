@@ -196,7 +196,7 @@ $faq = array(
 			<header class="sas-head">
 				<p class="sas-eyebrow">02 - Catálogo</p>
 				<h2 class="sas-h2">Los 73 diseños del Mega Paquete</h2>
-				<p class="sas-sub">Cada tarjeta muestra el boceto real del diseño. Toca una para ampliar el frente y la espalda cuando esté disponible.</p>
+				<p class="sas-sub">Cada diseño muestra su boceto real cuando está disponible. Toca una tarjeta para ampliar el frente y la espalda cuando esté disponible.</p>
 			</header>
 
 			<?php

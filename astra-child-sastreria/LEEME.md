@@ -1,16 +1,17 @@
 # Astra Child — Sastrería
 
 Tema hijo de Astra para **Sastreria.xyz**: portada completa (landing) que vende el
-Mega Paquete de **398 patrones de costura en PDF** y, a la vez, funciona como
-catálogo de los **73 diseños**.
+Mega Paquete de **398 patrones de costura en PDF** (73 diseños) y, a la vez,
+funciona como catálogo de los **72 diseños visibles** (Mascota de peluche se
+oculta por completo de la web).
 
 ## Qué incluye
 
 - **Portada automática** (`front-page.php`): hero oscuro con collage de 9 bocetos
   reales, precio en la moneda del visitante y botones de compra.
-- **02 - Catálogo**: los 73 diseños con su boceto real, búsqueda, filtros por
-  categoría y modal con frente y espalda cuando está disponible. Sin botones
-  “Ver catálogo en PDF”: el tema es el catálogo.
+- **02 - Catálogo**: los 72 diseños visibles con su boceto real, búsqueda,
+  filtros por categoría y modal con frente y espalda cuando está disponible. Sin
+  botones “Ver catálogo en PDF”: el tema es el catálogo.
 - **Menús gestionables** desde Apariencia → Menús: `sastreria_principal`,
   `sastreria_lateral` (menú móvil) y `sastreria_pie`, con respaldo automático si
   no hay un menú asignado.
@@ -20,10 +21,10 @@ catálogo de los **73 diseños**.
 - **Compra directa**: los botones “Comprar el Mega Paquete” añaden el producto al
   carrito (cantidad 1) y redirigen directamente al formulario de pago, sin pasar
   por la ficha del producto.
-- **Compatible con WooPayments Multi-Currency**: si ese módulo está activo, el
-  tema neutraliza su conversión y su cambio automático de moneda para evitar la
-  doble conversión (35.000 COP → 10,19 USD → 0,00 USD). La única conversión es
-  la del tema.
+- **Compatible con WooPayments Multi-Currency e IPCoin**: si alguno de esos
+  módulos está activo, el tema neutraliza su conversión y su cambio automático
+  de moneda para evitar la doble conversión (35.000 COP → 10,19 USD → 0,00 USD).
+  La única conversión es la del tema.
 - **Moneda por país en toda la tienda**: moneda, productos, carrito, pedido,
   envíos y cupones fijos, con tasas Yahoo → er-api → Google, caché, tasa manual y
   moneda de respaldo. País por IP del servidor y respaldo por país del navegador
@@ -64,7 +65,7 @@ astra-child-sastreria/
 ├── page-landing-sastreria.php   Plantilla de página “Sastrería 398 - Landing”
 ├── screenshot.png               Vista previa del tema (1200 × 900)
 ├── data/
-│   └── catalogo.json            Metadatos de los 73 diseños y sus imágenes
+│   └── catalogo.json            Metadatos de los 72 diseños visibles y sus imágenes
 ├── inc/
 │   ├── helpers.php              URL de compra, WhatsApp, iconos y botones
 │   ├── enqueue.php              CSS, JS y fuentes
@@ -82,7 +83,7 @@ astra-child-sastreria/
     ├── css/                     global.css · sastreria.css
     ├── js/                      catalogo.js · sastreria.js · geo-country.js
     ├── img/                     trama-tecnica.svg
-    └── bocetos/                 73 carpetas (una por diseño) con SVG y PNG claro/oscuro
+    └── bocetos/                 72 carpetas (una por diseño visible) con SVG y PNG claro/oscuro
 ```
 
 ## Datos del producto

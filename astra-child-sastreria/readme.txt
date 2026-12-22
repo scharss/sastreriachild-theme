@@ -3,7 +3,7 @@ Contributors: sastreria
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.0.6
+Stable tag: 1.0.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Tags: custom-page-template, woocommerce, one-column
@@ -18,7 +18,7 @@ Incluye:
 * Sección "02 - Catálogo" con los 73 diseños, búsqueda, filtros por categoría y modal frente/espalda.
 * Precio tomado del producto real de WooCommerce (SKU SAST-398-PDF) en COP para Colombia y USD para el resto del mundo.
 * Botones "Comprar el Mega Paquete" con compra directa: añaden el producto al carrito y llevan al formulario de pago.
-* Compatible con WooPayments Multi-Currency: neutraliza su conversión para evitar la doble conversión de precios.
+* Compatible con WooPayments Multi-Currency e IPCoin: neutraliza sus conversiones para evitar la doble conversión de precios (35.000 COP -> 0,00 USD).
 * Motor de moneda por país en productos, carrito, pedido, envíos y cupones, con tasas automáticas (Yahoo, er-api, Google), caché y tasa manual.
 * Menú de administración "Sastrería" para producto, monedas, tasas y estado de pasarelas.
 * Menús de WordPress para la navegación principal, lateral móvil y pie.
@@ -33,6 +33,10 @@ Incluye:
 5. Ajusta las monedas y tasas en el menú Sastrería del administrador.
 
 == Changelog ==
+
+= 1.0.7 =
+* Compatibilidad con el plugin IPCoin: se neutraliza su conversión de moneda (`ipcoin_should_convert` en falso) para evitar la doble conversión que mostraba `$ 0,00 USD` en la ficha y el checkout cuando IPCoin y el tema estaban activos a la vez.
+* "Mascota de peluche" se oculta por completo del catálogo: se quitó su tarjeta y su texto; el catálogo muestra 72 diseños.
 
 = 1.0.6 =
 * Override de país solo para entornos locales de prueba: `?sastreria_pais=US` fuerza USD (cookie 2 h) y `?sastreria_pais=auto` vuelve a la detección normal. En producción no tiene efecto.

@@ -567,6 +567,22 @@ function sastreria_compat_wcpay_multicurrency() {
 add_action( 'after_setup_theme', 'sastreria_compat_wcpay_multicurrency', 5 );
 
 /**
+ * Compatibilidad con IPCoin.
+ *
+ * IPCoin implementa el mismo cambio de moneda y la misma conversión de precios
+ * que el tema. Si ambos están activos, el precio se convierte dos veces
+ * (35.000 COP -> 10,19 USD -> 0,00 USD). Neutralizamos la conversión de IPCoin
+ * mediante su filtro `ipcoin_should_convert` para que la única conversión sea
+ * la del tema. Si IPCoin no está activo, el filtro simplemente no se usa.
+ *
+ * @return void
+ */
+function sastreria_compat_ipcoin() {
+	add_filter( 'ipcoin_should_convert', '__return_false' );
+}
+add_action( 'after_setup_theme', 'sastreria_compat_ipcoin', 5 );
+
+/**
  * Fuerza que WooPayments Multi-Currency trabaje con la moneda base de la tienda
  * y no convierta importes por su cuenta.
  *

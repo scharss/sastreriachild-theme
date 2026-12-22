@@ -1,5 +1,5 @@
 {
-  "total": 73,
+  "total": 72,
   "disenos": [
     {
       "slug": "camiseta-sin-mangas",
@@ -1076,21 +1076,6 @@
           "claro": "espalda.svg",
           "oscuro": "espalda_oscuro.svg"
         }
-      }
-    },
-    {
-      "slug": "mascota-de-peluche",
-      "nombre": "Mascota de peluche",
-      "categoria": "juguete",
-      "categoria_label": "Juguetes",
-      "tallas": "Única",
-      "vistas": {
-        "frente": false,
-        "espalda": false
-      },
-      "imagenes": {
-        "frente": null,
-        "espalda": null
       }
     },
     {

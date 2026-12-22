@@ -1,6 +1,6 @@
 # Astra Child — Sastrería
 
-Tema hijo de [Astra](https://wpastra.com/) para [Sastreria.xyz](https://sastreria.xyz/): vende el **Mega Paquete de 398 patrones de costura en PDF** (73 diseños) y funciona como catálogo de los **72 diseños visibles** (Mascota de peluche se oculta por completo de la web).
+Tema hijo de [Astra](https://wpastra.com/) para [Sastreria.xyz](https://sastreria.xyz/): vende el **Mega Paquete de 398 patrones de costura en PDF** y funciona como catálogo completo de los **73 diseños**. "Mascota de peluche" incluye una ilustración propia de osito de peluche.
 
 ![Vista previa del tema](astra-child-sastreria/screenshot.png)
 
@@ -12,7 +12,7 @@ Tema hijo de [Astra](https://wpastra.com/) para [Sastreria.xyz](https://sastreri
 ## Características
 
 - **Portada automática** con hero oscuro, collage de 9 bocetos reales, precio en la moneda del visitante y botones de compra.
-- **02 - Catálogo**: 72 diseños visibles con su boceto real, búsqueda, filtros por categoría y modal con frente y espalda cuando está disponible.
+- **02 - Catálogo**: 73 diseños con su boceto real, búsqueda, filtros por categoría y modal con frente y espalda cuando está disponible.
 - **Precio real de WooCommerce**: detecta el producto del Mega Paquete (ID 7652, SKU `SAST-398-PDF` o slug) y lo muestra en **COP para Colombia** y **USD para el resto del mundo**.
 - **Compra directa**: los botones “Comprar el Mega Paquete” añaden el producto al carrito y redirigen directamente al formulario de pago.
 - **Compatible con WooPayments Multi-Currency e IPCoin**: neutraliza la conversión de ambos plugins para evitar la doble conversión de precios (35.000 COP → 10,19 USD → 0,00 USD).
@@ -47,10 +47,10 @@ astra-child-sastreria/
 ├── front-page.php               Portada completa
 ├── page-landing-sastreria.php   Plantilla de página de la landing
 ├── screenshot.png               Vista previa (1200 × 900)
-├── data/catalogo.json           Metadatos de los 72 diseños visibles
+├── data/catalogo.json           Metadatos de los 73 diseños
 ├── inc/                         Módulos: helpers, landing, moneda, tasas, admin, WhatsApp
 ├── template-parts/              Contenido de la landing
-└── assets/                      CSS, JS, imágenes y bocetos (72 carpetas)
+└── assets/                      CSS, JS, imágenes y bocetos (73 carpetas)
 ```
 
 ## Datos del producto

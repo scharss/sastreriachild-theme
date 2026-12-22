@@ -1,17 +1,17 @@
 # Astra Child — Sastrería
 
 Tema hijo de Astra para **Sastreria.xyz**: portada completa (landing) que vende el
-Mega Paquete de **398 patrones de costura en PDF** (73 diseños) y, a la vez,
-funciona como catálogo de los **72 diseños visibles** (Mascota de peluche se
-oculta por completo de la web).
+Mega Paquete de **398 patrones de costura en PDF** y, a la vez, funciona como
+catálogo de los **73 diseños**. "Mascota de peluche" incluye una ilustración
+propia de osito de peluche (no usa la hoja de patrones original).
 
 ## Qué incluye
 
 - **Portada automática** (`front-page.php`): hero oscuro con collage de 9 bocetos
   reales, precio en la moneda del visitante y botones de compra.
-- **02 - Catálogo**: los 72 diseños visibles con su boceto real, búsqueda,
-  filtros por categoría y modal con frente y espalda cuando está disponible. Sin
-  botones “Ver catálogo en PDF”: el tema es el catálogo.
+- **02 - Catálogo**: los 73 diseños con su boceto real, búsqueda, filtros por
+  categoría y modal con frente y espalda cuando está disponible. Sin botones
+  “Ver catálogo en PDF”: el tema es el catálogo.
 - **Menús gestionables** desde Apariencia → Menús: `sastreria_principal`,
   `sastreria_lateral` (menú móvil) y `sastreria_pie`, con respaldo automático si
   no hay un menú asignado.
@@ -65,7 +65,7 @@ astra-child-sastreria/
 ├── page-landing-sastreria.php   Plantilla de página “Sastrería 398 - Landing”
 ├── screenshot.png               Vista previa del tema (1200 × 900)
 ├── data/
-│   └── catalogo.json            Metadatos de los 72 diseños visibles y sus imágenes
+│   └── catalogo.json            Metadatos de los 73 diseños y sus imágenes
 ├── inc/
 │   ├── helpers.php              URL de compra, WhatsApp, iconos y botones
 │   ├── enqueue.php              CSS, JS y fuentes
@@ -83,7 +83,7 @@ astra-child-sastreria/
     ├── css/                     global.css · sastreria.css
     ├── js/                      catalogo.js · sastreria.js · geo-country.js
     ├── img/                     trama-tecnica.svg
-    └── bocetos/                 72 carpetas (una por diseño visible) con SVG y PNG claro/oscuro
+    └── bocetos/                 73 carpetas (una por diseño) con SVG y PNG claro/oscuro
 ```
 
 ## Datos del producto

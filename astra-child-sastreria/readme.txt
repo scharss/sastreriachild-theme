@@ -3,7 +3,7 @@ Contributors: sastreria
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.0.8
+Stable tag: 1.0.9
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Tags: custom-page-template, woocommerce, one-column
@@ -33,6 +33,9 @@ Incluye:
 5. Ajusta las monedas y tasas en el menú Sastrería del administrador.
 
 == Changelog ==
+
+= 1.0.9 =
+* "Mascota de peluche" vuelve al catálogo con una ilustración propia de osito de peluche (SVG/PNG claro y oscuro, vista frente), original y sin usar la hoja de patrones. El catálogo vuelve a mostrar 73 diseños (Todas 73, Juguetes 4).
 
 = 1.0.8 =
 * Catálogo: se quitó el texto superpuesto "Frente / Espalda" (y "Frente") de las imágenes de las tarjetas. Los botones "Frente" y "Espalda" del modal se mantienen.

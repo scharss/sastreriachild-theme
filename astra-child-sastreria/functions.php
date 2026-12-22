@@ -11,7 +11,7 @@
 defined( 'ABSPATH' ) || exit;
 
 if ( ! defined( 'SASTRERIA_CHILD_VERSION' ) ) {
-	define( 'SASTRERIA_CHILD_VERSION', '1.0.1' );
+	define( 'SASTRERIA_CHILD_VERSION', '1.0.2' );
 }
 if ( ! defined( 'SASTRERIA_CHILD_DIR' ) ) {
 	define( 'SASTRERIA_CHILD_DIR', get_stylesheet_directory() );
@@ -79,7 +79,9 @@ function sastreria_geo_country_enqueue_assets() {
 			'endpoints'         => array(
 				'https://www.cloudflare.com/cdn-cgi/trace',
 				'https://api.country.is/',
+				'https://get.geojs.io/v1/ip/country.json',
 				'https://ipwho.is/',
+				'https://ipinfo.io/json',
 			),
 			'locateUrl'         => admin_url( 'admin-ajax.php' ),
 			'nonce'             => wp_create_nonce( 'sastreria_locate_ip' ),

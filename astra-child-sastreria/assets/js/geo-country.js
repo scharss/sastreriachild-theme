@@ -100,8 +100,21 @@
       return Promise.resolve('');
     }
 
-    return jsonpRequest('https://api.ipify.org?format=jsonp').then(function (data) {
-      var ip = data && data.ip;
+    function fetchIp() {
+      return fetch('https://api.ipify.org/?format=json', { credentials: 'omit', cache: 'no-store' })
+        .then(function (response) { return response.ok ? response.json() : null; })
+        .then(function (data) { return data && data.ip ? data.ip : ''; })
+        .catch(function () { return ''; });
+    }
+
+    return fetchIp().then(function (ip) {
+      if (ip) {
+        return ip;
+      }
+      return jsonpRequest('https://api.ipify.org?format=jsonp').then(function (data) {
+        return data && data.ip ? data.ip : '';
+      });
+    }).then(function (ip) {
       if (!ip) {
         return '';
       }
@@ -219,22 +232,55 @@
     window.location.reload();
   }
 
-  fetchCountry()
-    .then(function (country) {
-      return country || fetchCountryViaServer();
-    })
-    .then(function (country) {
-      if (!country) {
-        return;
-      }
-      if (country === getCookie(cookieName) && country === resolvedCountry) {
-        try {
-          window.sessionStorage.removeItem(guardKey);
-        } catch (error) {
-          // sessionStorage puede estar bloqueado; no es necesario para funcionar.
+  function checkCountry() {
+    return fetchCountry()
+      .then(function (country) {
+        return country || fetchCountryViaServer();
+      })
+      .then(function (country) {
+        if (!country) {
+          return;
         }
-        return;
-      }
-      applyCountry(country);
-    });
+        if (country === getCookie(cookieName) && country === resolvedCountry) {
+          try {
+            window.sessionStorage.removeItem(guardKey);
+          } catch (error) {
+            // sessionStorage puede estar bloqueado; no es necesario para funcionar.
+          }
+          return;
+        }
+        applyCountry(country);
+      });
+  }
+
+  var lastGeoCheck = Date.now();
+
+  // Revalida el país cuando la página vuelve a estar visible o con foco
+  // (por ejemplo, al encender o cambiar una VPN con el checkout ya abierto).
+  function recheckCountry() {
+    if (Date.now() - lastGeoCheck < 3000) {
+      return;
+    }
+    lastGeoCheck = Date.now();
+    checkCountry();
+  }
+
+  document.addEventListener('visibilitychange', function () {
+    if ('visible' === document.visibilityState) {
+      recheckCountry();
+    }
+  });
+  window.addEventListener('focus', recheckCountry);
+  window.addEventListener('pageshow', function (event) {
+    if (event.persisted) {
+      recheckCountry();
+    }
+  });
+  window.setInterval(function () {
+    if ('visible' === document.visibilityState) {
+      recheckCountry();
+    }
+  }, 20000);
+
+  checkCountry();
 })();

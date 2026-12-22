@@ -3,7 +3,7 @@ Contributors: sastreria
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Tags: custom-page-template, woocommerce, one-column
@@ -33,6 +33,10 @@ Incluye:
 5. Ajusta las monedas y tasas en el menú Sastrería del administrador.
 
 == Changelog ==
+
+= 1.0.5 =
+* Detección de país del navegador consultando todas las fuentes en paralelo y prefiriendo un resultado no doméstico (VPN/proxy) cuando el servidor no puede resolver el país.
+* Registro de diagnóstico opcional (filtro `sastreria_geo_debug`, desactivado por defecto).
 
 = 1.0.4 =
 * Corregida la detección del país del navegador cuando bloqueadores de rastreadores (Opera, Brave, uBlock) bloquean algunas fuentes: se prioriza ipwho.is/geojs.io, se lee correctamente el código ISO-2 (`country_code`) y se evita que el checkout quede en COP fuera de Colombia.

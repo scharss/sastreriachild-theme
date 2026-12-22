@@ -29,6 +29,26 @@
     : [];
   var cooldown = Number(config.reloadCooldown) || 30000;
   var guardKey = 'sastreriaGeoReload:' + cookieName;
+  var geoDiag = [];
+
+  function sendGeoLog(payload) {
+    if (!config.debug || !config.logUrl) {
+      return;
+    }
+    try {
+      var fd = new FormData();
+      fd.append('action', 'sastreria_geo_log');
+      fd.append('nonce', config.logNonce || '');
+      fd.append('data', JSON.stringify(payload));
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(config.logUrl, fd);
+      } else {
+        fetch(config.logUrl, { method: 'POST', body: fd, credentials: 'same-origin', cache: 'no-store' });
+      }
+    } catch (error) {
+      // El registro de diagnóstico nunca debe afectar la detección.
+    }
+  }
 
   function isValidCountry(code) {
     return /^[A-Z]{2}$/.test(code) && 'XX' !== code;
@@ -115,6 +135,7 @@
         return data && data.ip ? data.ip : '';
       });
     }).then(function (ip) {
+      geoDiag.push('ipify=' + (ip || 'ERR'));
       if (!ip) {
         return '';
       }
@@ -133,26 +154,23 @@
         })
         .then(function (json) {
           if (!json || !json.success || !json.data || !json.data.country) {
+            geoDiag.push('server=ERR');
             return '';
           }
           var country = String(json.data.country).toUpperCase();
+          geoDiag.push('server=' + country);
           return isValidCountry(country) ? country : '';
         })
         .catch(function () {
+          geoDiag.push('server=ERR');
           return '';
         });
     });
   }
 
   function fetchCountry() {
-    var index = 0;
-
-    function tryNext() {
-      if (index >= endpoints.length) {
-        return Promise.resolve('');
-      }
-
-      var endpoint = endpoints[index++];
+    var attempts = endpoints.map(function (endpoint) {
+      var host = endpoint.replace(/^https?:\/\//, '').split('/')[0];
       var controller = new AbortController();
       var timer = window.setTimeout(function () {
         controller.abort();
@@ -189,15 +207,39 @@
             }
           }
 
-          return isValidCountry(country) ? country : tryNext();
+          geoDiag.push(host + '=' + (isValidCountry(country) ? country : 'invalid:' + String(country).slice(0, 14)));
+          return isValidCountry(country) ? country : '';
         })
         .catch(function () {
           window.clearTimeout(timer);
-          return tryNext();
+          geoDiag.push(host + '=ERR');
+          return '';
         });
-    }
+    });
 
-    return tryNext();
+    return Promise.all(attempts).then(function (results) {
+      var valid = results.filter(isValidCountry);
+      if (!valid.length) {
+        return '';
+      }
+      // Si alguna fuente ve un país distinto al doméstico (VPN, proxy), se prefiere
+      // ese resultado; así una fuente que salga por la red local no tapa a la VPN.
+      var foreign = valid.filter(function (country) {
+        return domestic.indexOf(country) === -1;
+      });
+      var pool = foreign.length ? foreign : valid;
+      var counts = {};
+      pool.forEach(function (country) {
+        counts[country] = (counts[country] || 0) + 1;
+      });
+      var best = pool[0];
+      Object.keys(counts).forEach(function (country) {
+        if (counts[country] > counts[best]) {
+          best = country;
+        }
+      });
+      return best;
+    });
   }
 
   function applyCountry(country) {
@@ -235,11 +277,27 @@
   }
 
   function checkCountry() {
+    geoDiag = [];
+    var viaServer = false;
     return fetchCountry()
       .then(function (country) {
-        return country || fetchCountryViaServer();
+        if (country) {
+          return country;
+        }
+        viaServer = true;
+        return fetchCountryViaServer();
       })
       .then(function (country) {
+        sendGeoLog({
+          detected: country || '',
+          cookie: getCookie(cookieName) || '',
+          resolved: resolvedCountry || '',
+          server: serverCountry || '',
+          viaServer: viaServer,
+          diag: geoDiag.join(' ; '),
+          href: window.location.href,
+          ua: navigator.userAgent
+        });
         if (!country) {
           return;
         }

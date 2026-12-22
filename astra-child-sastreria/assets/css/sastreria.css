@@ -148,7 +148,7 @@ body.sas-landing-page .entry-header {
 	max-width: 900px;
 }
 
-/* Los hijos de grid deben poder encogerse: tablas y árboles tienen scroll propio. */
+/* Los hijos de grid deben poder encogerse: las tablas tienen scroll propio. */
 .sas-split > *,
 .sas-cards > *,
 .sas-profiles > *,
@@ -157,8 +157,7 @@ body.sas-landing-page .entry-header {
 	min-width: 0;
 }
 
-.sas-table-wrap,
-.sas-tree {
+.sas-table-wrap {
 	max-width: 100%;
 }
 
@@ -940,25 +939,18 @@ body.sas-landing-page .entry-header {
 }
 
 /* ── Estructura de archivos ────────────────────────────────── */
-.sas-tree {
-	margin: 0;
-	padding: 1.4rem 1.5rem;
-	overflow-x: auto;
-	border-radius: var(--sas-radio);
-	background: var(--sas-navy);
-	color: #d7e3ff;
-	font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
-	font-size: 0.8rem;
-	line-height: 1.85;
-	tab-size: 2;
+.sas-split--notes {
+	grid-template-columns: 1fr;
 }
 
-.sas-tree code {
-	font-family: inherit;
-	font-size: inherit;
-	color: inherit;
-	background: none;
-	padding: 0;
+.sas-split--notes .sas-notes {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 1rem;
+}
+
+.sas-split--notes .sas-note {
+	height: 100%;
+	padding: 1.15rem 1.25rem;
 }
 
 .sas-notes {
@@ -1408,6 +1400,10 @@ body.sas-landing-page .entry-header {
 		grid-template-columns: 1fr;
 	}
 
+	.sas-split--notes .sas-notes {
+		grid-template-columns: 1fr;
+	}
+
 	.sas-hero__art {
 		min-height: 380px;
 		margin-top: 0.5rem;
@@ -1526,11 +1522,6 @@ body.sas-landing-page .entry-header {
 	.sas-panel__list b {
 		min-width: 4.6rem;
 		font-size: 1.2rem;
-	}
-
-	.sas-tree {
-		font-size: 0.72rem;
-		padding: 1.1rem;
 	}
 
 	.sas-acc summary {

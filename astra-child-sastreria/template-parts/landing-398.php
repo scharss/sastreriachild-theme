@@ -465,15 +465,7 @@ $faq = array(
 				<p class="sas-sub">Cada diseño tiene su propia carpeta y cada PDF incluye la talla en el nombre del archivo.</p>
 			</header>
 
-			<div class="sas-split">
-				<pre class="sas-tree"><code>todo los pdfs Sastreria/
-├─ Abrigo largo (hombre)/
-│  └─ Abrigo largo (hombre) – Talla M (38).pdf
-├─ Bolso de mano/
-│  └─ Bolso de mano – Talla única.pdf
-└─ Pantalón chino/
-   └─ Pantalón chino – Talla L (42).pdf</code></pre>
-
+			<div class="sas-split sas-split--notes">
 				<div class="sas-notes">
 					<div class="sas-note">
 						<b>Talla en el nombre</b>

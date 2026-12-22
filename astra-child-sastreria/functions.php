@@ -11,7 +11,7 @@
 defined( 'ABSPATH' ) || exit;
 
 if ( ! defined( 'SASTRERIA_CHILD_VERSION' ) ) {
-	define( 'SASTRERIA_CHILD_VERSION', '1.0.9' );
+	define( 'SASTRERIA_CHILD_VERSION', '1.0.10' );
 }
 if ( ! defined( 'SASTRERIA_CHILD_DIR' ) ) {
 	define( 'SASTRERIA_CHILD_DIR', get_stylesheet_directory() );

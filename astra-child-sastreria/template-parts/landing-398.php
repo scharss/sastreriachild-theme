@@ -244,7 +244,6 @@ $faq = array(
 										<img class="sas-cat__img sas-cat__back" src="<?php echo esc_url( $back ); ?>" alt="Boceto de la espalda de <?php echo esc_attr( $diseno['nombre'] ); ?>" width="1600" height="1600" loading="lazy" decoding="async">
 									<?php endif; ?>
 									<span class="sas-cat__tag"><?php echo esc_html( $diseno['categoria_label'] ); ?></span>
-									<span class="sas-cat__flip"><?php echo $has_back ? esc_html( 'Frente / Espalda' ) : esc_html( 'Frente' ); ?></span>
 								</span>
 								<span class="sas-cat__body">
 									<span class="sas-cat__name"><?php echo esc_html( $diseno['nombre'] ); ?></span>

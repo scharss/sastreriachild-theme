@@ -1862,11 +1862,6 @@ body.sas-drawer-open { overflow: hidden; }
 	background: rgba(10,18,32,.86); color: #fff; font-size: .58rem; font-weight: 600;
 	letter-spacing: .12em; text-transform: uppercase;
 }
-.sas-cat__flip {
-	position: absolute; right: 10px; bottom: 10px; z-index: 2; padding: 4px 8px; border-radius: 999px;
-	background: rgba(247,244,238,.9); color: var(--sas-muted); font-size: .58rem; font-weight: 600;
-	letter-spacing: .08em; text-transform: uppercase;
-}
 .sas-cat__body { display: block; padding: .8rem .9rem .95rem; }
 .sas-cat__name { display: block; font-size: .9rem; font-weight: 600; line-height: 1.25; color: var(--sas-ink); }
 .sas-cat__meta { display: block; margin-top: .32rem; font-size: .68rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--sas-muted); }
@@ -1967,7 +1962,6 @@ body.sas-catmodal-open { overflow: hidden; }
 	.sas-cat__body { padding: .65rem .65rem .75rem; }
 	.sas-cat__name { font-size: .8rem; }
 	.sas-cat__meta { font-size: .62rem; }
-	.sas-cat__flip { display: none; }
 	.sas-cat__toolbar { align-items: stretch; }
 	.sas-cat__search { flex-basis: 100%; }
 	.sas-catmodal__panel { grid-template-columns: 1fr; padding: 1rem; gap: 1rem; }

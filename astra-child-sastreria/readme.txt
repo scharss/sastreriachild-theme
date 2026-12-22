@@ -3,7 +3,7 @@ Contributors: sastreria
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.0.7
+Stable tag: 1.0.8
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Tags: custom-page-template, woocommerce, one-column
@@ -33,6 +33,9 @@ Incluye:
 5. Ajusta las monedas y tasas en el menú Sastrería del administrador.
 
 == Changelog ==
+
+= 1.0.8 =
+* Catálogo: se quitó el texto superpuesto "Frente / Espalda" (y "Frente") de las imágenes de las tarjetas. Los botones "Frente" y "Espalda" del modal se mantienen.
 
 = 1.0.7 =
 * Compatibilidad con el plugin IPCoin: se neutraliza su conversión de moneda (`ipcoin_should_convert` en falso) para evitar la doble conversión que mostraba `$ 0,00 USD` en la ficha y el checkout cuando IPCoin y el tema estaban activos a la vez.

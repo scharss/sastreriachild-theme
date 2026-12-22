@@ -179,7 +179,9 @@
           }
 
           if (data) {
-            country = String(data.country || data.country_code || '').toUpperCase();
+            // Preferir siempre el código ISO-2: ipwho.is devuelve en `country`
+            // el nombre completo ("United States") y el código en `country_code`.
+            country = String(data.country_code || data.country || '').toUpperCase();
           } else if (body) {
             var match = body.match(/(?:^|\n)loc=([A-Za-z]{2})(?:\n|$)/);
             if (match) {

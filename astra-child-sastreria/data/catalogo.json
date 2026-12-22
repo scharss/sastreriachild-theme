@@ -1,0 +1,1433 @@
+{
+  "total": 73,
+  "disenos": [
+    {
+      "slug": "camiseta-sin-mangas",
+      "nombre": "Camiseta sin mangas",
+      "categoria": "prenda",
+      "categoria_label": "Prendas",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": true
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": {
+          "claro": "espalda.svg",
+          "oscuro": "espalda_oscuro.svg"
+        }
+      }
+    },
+    {
+      "slug": "delantal",
+      "nombre": "Delantal",
+      "categoria": "accesorio",
+      "categoria_label": "Accesorios",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": false
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": null
+      }
+    },
+    {
+      "slug": "shorts-acampanados",
+      "nombre": "Shorts acampanados",
+      "categoria": "prenda",
+      "categoria_label": "Prendas",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": true
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": {
+          "claro": "espalda.svg",
+          "oscuro": "espalda_oscuro.svg"
+        }
+      }
+    },
+    {
+      "slug": "top-de-bikini",
+      "nombre": "Top de bikini",
+      "categoria": "prenda",
+      "categoria_label": "Prendas",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": false
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": null
+      }
+    },
+    {
+      "slug": "bloque-de-corpino",
+      "nombre": "Bloque de corpiño",
+      "categoria": "bloque",
+      "categoria_label": "Bloques base",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": true
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": {
+          "claro": "espalda.svg",
+          "oscuro": "espalda_oscuro.svg"
+        }
+      }
+    },
+    {
+      "slug": "pajarita",
+      "nombre": "Pajarita",
+      "categoria": "accesorio",
+      "categoria_label": "Accesorios",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": false
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": null
+      }
+    },
+    {
+      "slug": "bloque-de-torso-con-manga-de-dos-piezas",
+      "nombre": "Bloque de torso con manga de dos piezas",
+      "categoria": "bloque",
+      "categoria_label": "Bloques base",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": true
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": {
+          "claro": "espalda.svg",
+          "oscuro": "espalda_oscuro.svg"
+        }
+      }
+    },
+    {
+      "slug": "bloque-de-torso-de-punto",
+      "nombre": "Bloque de torso de punto",
+      "categoria": "bloque",
+      "categoria_label": "Bloques base",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": true
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": {
+          "claro": "espalda.svg",
+          "oscuro": "espalda_oscuro.svg"
+        }
+      }
+    },
+    {
+      "slug": "babero",
+      "nombre": "Babero",
+      "categoria": "accesorio",
+      "categoria_label": "Accesorios",
+      "tallas": "Única",
+      "vistas": {
+        "frente": true,
+        "espalda": true
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": {
+          "claro": "espalda.svg",
+          "oscuro": "espalda_oscuro.svg"
+        }
+      }
+    },
+    {
+      "slug": "bloque-de-torso-de-mujer",
+      "nombre": "Bloque de torso de mujer",
+      "categoria": "bloque",
+      "categoria_label": "Bloques base",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": true
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": {
+          "claro": "espalda.svg",
+          "oscuro": "espalda_oscuro.svg"
+        }
+      }
+    },
+    {
+      "slug": "bloque-de-torso-de-hombre",
+      "nombre": "Bloque de torso de hombre",
+      "categoria": "bloque",
+      "categoria_label": "Bloques base",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": true
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": {
+          "claro": "espalda.svg",
+          "oscuro": "espalda_oscuro.svg"
+        }
+      }
+    },
+    {
+      "slug": "calzoncillos-boxer",
+      "nombre": "Calzoncillos boxer",
+      "categoria": "interior",
+      "categoria_label": "Ropa interior",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": true
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": {
+          "claro": "espalda.svg",
+          "oscuro": "espalda_oscuro.svg"
+        }
+      }
+    },
+    {
+      "slug": "abrigo-largo-mujer",
+      "nombre": "Abrigo largo (mujer)",
+      "categoria": "prenda",
+      "categoria_label": "Prendas",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": true
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": {
+          "claro": "espalda.svg",
+          "oscuro": "espalda_oscuro.svg"
+        }
+      }
+    },
+    {
+      "slug": "abrigo-largo-hombre",
+      "nombre": "Abrigo largo (hombre)",
+      "categoria": "prenda",
+      "categoria_label": "Prendas",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": true
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": {
+          "claro": "espalda.svg",
+          "oscuro": "espalda_oscuro.svg"
+        }
+      }
+    },
+    {
+      "slug": "corse-bajo-el-busto",
+      "nombre": "Corsé bajo el busto",
+      "categoria": "prenda",
+      "categoria_label": "Prendas",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": true
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": {
+          "claro": "espalda.svg",
+          "oscuro": "espalda_oscuro.svg"
+        }
+      }
+    },
+    {
+      "slug": "pantalon-chino",
+      "nombre": "Pantalón chino",
+      "categoria": "prenda",
+      "categoria_label": "Prendas",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": true
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": {
+          "claro": "espalda.svg",
+          "oscuro": "espalda_oscuro.svg"
+        }
+      }
+    },
+    {
+      "slug": "pantalon-de-ciclismo",
+      "nombre": "Pantalón de ciclismo",
+      "categoria": "prenda",
+      "categoria_label": "Prendas",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": true
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": {
+          "claro": "espalda.svg",
+          "oscuro": "espalda_oscuro.svg"
+        }
+      }
+    },
+    {
+      "slug": "pantalon-de-escalada",
+      "nombre": "Pantalón de escalada",
+      "categoria": "prenda",
+      "categoria_label": "Prendas",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": false
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": null
+      }
+    },
+    {
+      "slug": "chaqueta-de-jean",
+      "nombre": "Chaqueta de jean",
+      "categoria": "prenda",
+      "categoria_label": "Prendas",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": false
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": null
+      }
+    },
+    {
+      "slug": "top-de-cuello-drapeado",
+      "nombre": "Top de cuello drapeado",
+      "categoria": "prenda",
+      "categoria_label": "Prendas",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": true
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": {
+          "claro": "espalda.svg",
+          "oscuro": "espalda_oscuro.svg"
+        }
+      }
+    },
+    {
+      "slug": "mascarilla",
+      "nombre": "Mascarilla",
+      "categoria": "accesorio",
+      "categoria_label": "Accesorios",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": false
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": null
+      }
+    },
+    {
+      "slug": "gorra-plana",
+      "nombre": "Gorra plana",
+      "categoria": "accesorio",
+      "categoria_label": "Accesorios",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": false
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": null
+      }
+    },
+    {
+      "slug": "disfraz-de-fantasma",
+      "nombre": "Disfraz de fantasma",
+      "categoria": "disfraz",
+      "categoria_label": "Disfraces",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": true
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": {
+          "claro": "espalda.svg",
+          "oscuro": "espalda_oscuro.svg"
+        }
+      }
+    },
+    {
+      "slug": "sudadera-con-capucha",
+      "nombre": "Sudadera con capucha",
+      "categoria": "prenda",
+      "categoria_label": "Prendas",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": true
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": {
+          "claro": "espalda.svg",
+          "oscuro": "espalda_oscuro.svg"
+        }
+      }
+    },
+    {
+      "slug": "tiburon-de-peluche",
+      "nombre": "Tiburón de peluche",
+      "categoria": "juguete",
+      "categoria_label": "Juguetes",
+      "tallas": "Única",
+      "vistas": {
+        "frente": true,
+        "espalda": false
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": null
+      }
+    },
+    {
+      "slug": "sombrero-cazador",
+      "nombre": "Sombrero cazador",
+      "categoria": "accesorio",
+      "categoria_label": "Accesorios",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": false
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": null
+      }
+    },
+    {
+      "slug": "bolso-de-mano",
+      "nombre": "Bolso de mano",
+      "categoria": "accesorio",
+      "categoria_label": "Accesorios",
+      "tallas": "Única",
+      "vistas": {
+        "frente": true,
+        "espalda": false
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": null
+      }
+    },
+    {
+      "slug": "sudadera-con-cremallera",
+      "nombre": "Sudadera con cremallera",
+      "categoria": "prenda",
+      "categoria_label": "Prendas",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": true
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": {
+          "claro": "espalda.svg",
+          "oscuro": "espalda_oscuro.svg"
+        }
+      }
+    },
+    {
+      "slug": "sudadera-raglan",
+      "nombre": "Sudadera raglán",
+      "categoria": "prenda",
+      "categoria_label": "Prendas",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": true
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": {
+          "claro": "espalda.svg",
+          "oscuro": "espalda_oscuro.svg"
+        }
+      }
+    },
+    {
+      "slug": "chaqueta-deportiva",
+      "nombre": "Chaqueta deportiva",
+      "categoria": "prenda",
+      "categoria_label": "Prendas",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": false
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": null
+      }
+    },
+    {
+      "slug": "camisa-historica-1790",
+      "nombre": "Camisa histórica 1790",
+      "categoria": "historico",
+      "categoria_label": "Históricos",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": true
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": {
+          "claro": "espalda.svg",
+          "oscuro": "espalda_oscuro.svg"
+        }
+      }
+    },
+    {
+      "slug": "chaqueta-bomber",
+      "nombre": "Chaqueta bomber",
+      "categoria": "prenda",
+      "categoria_label": "Prendas",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": true
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": {
+          "claro": "espalda.svg",
+          "oscuro": "espalda_oscuro.svg"
+        }
+      }
+    },
+    {
+      "slug": "leggings-basicos",
+      "nombre": "Leggings básicos",
+      "categoria": "prenda",
+      "categoria_label": "Prendas",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": false
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": null
+      }
+    },
+    {
+      "slug": "bolsillo-atado-historico",
+      "nombre": "Bolsillo atado histórico",
+      "categoria": "historico",
+      "categoria_label": "Históricos",
+      "tallas": "Única",
+      "vistas": {
+        "frente": true,
+        "espalda": false
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": null
+      }
+    },
+    {
+      "slug": "leggings-con-bolsillo",
+      "nombre": "Leggings con bolsillo",
+      "categoria": "prenda",
+      "categoria_label": "Prendas",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": true
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": {
+          "claro": "espalda.svg",
+          "oscuro": "espalda_oscuro.svg"
+        }
+      }
+    },
+    {
+      "slug": "leggings-con-refuerzo",
+      "nombre": "Leggings con refuerzo",
+      "categoria": "prenda",
+      "categoria_label": "Prendas",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": true
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": {
+          "claro": "espalda.svg",
+          "oscuro": "espalda_oscuro.svg"
+        }
+      }
+    },
+    {
+      "slug": "lacerna-romana-capa",
+      "nombre": "Lacerna romana (capa)",
+      "categoria": "historico",
+      "categoria_label": "Históricos",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": false
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": null
+      }
+    },
+    {
+      "slug": "bloque-de-corpino-con-costuras-princesa",
+      "nombre": "Bloque de corpiño con costuras princesa",
+      "categoria": "bloque",
+      "categoria_label": "Bloques base",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": true
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": {
+          "claro": "espalda.svg",
+          "oscuro": "espalda_oscuro.svg"
+        }
+      }
+    },
+    {
+      "slug": "pulpo-de-peluche",
+      "nombre": "Pulpo de peluche",
+      "categoria": "juguete",
+      "categoria_label": "Juguetes",
+      "tallas": "Única",
+      "vistas": {
+        "frente": true,
+        "espalda": false
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": null
+      }
+    },
+    {
+      "slug": "enterizo",
+      "nombre": "Enterizo",
+      "categoria": "prenda",
+      "categoria_label": "Prendas",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": false
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": null
+      }
+    },
+    {
+      "slug": "overol",
+      "nombre": "Overol",
+      "categoria": "prenda",
+      "categoria_label": "Prendas",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": false
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": null
+      }
+    },
+    {
+      "slug": "prenda-para-bebe",
+      "nombre": "Prenda para bebé",
+      "categoria": "bebe",
+      "categoria_label": "Bebé",
+      "tallas": "A medida",
+      "vistas": {
+        "frente": true,
+        "espalda": false
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": null
+      }
+    },
+    {
+      "slug": "pantalon-de-verano",
+      "nombre": "Pantalón de verano",
+      "categoria": "prenda",
+      "categoria_label": "Prendas",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": false
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": null
+      }
+    },
+    {
+      "slug": "falda-lapiz",
+      "nombre": "Falda lápiz",
+      "categoria": "prenda",
+      "categoria_label": "Prendas",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": false
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": null
+      }
+    },
+    {
+      "slug": "shorts-abullonados",
+      "nombre": "Shorts abullonados",
+      "categoria": "prenda",
+      "categoria_label": "Prendas",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": false
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": null
+      }
+    },
+    {
+      "slug": "muneco-de-peluche",
+      "nombre": "Muñeco de peluche",
+      "categoria": "juguete",
+      "categoria_label": "Juguetes",
+      "tallas": "Única",
+      "vistas": {
+        "frente": true,
+        "espalda": false
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": null
+      }
+    },
+    {
+      "slug": "top-deportivo",
+      "nombre": "Top deportivo",
+      "categoria": "prenda",
+      "categoria_label": "Prendas",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": true
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": {
+          "claro": "espalda.svg",
+          "oscuro": "espalda_oscuro.svg"
+        }
+      }
+    },
+    {
+      "slug": "falda-circular",
+      "nombre": "Falda circular",
+      "categoria": "prenda",
+      "categoria_label": "Prendas",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": false
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": null
+      }
+    },
+    {
+      "slug": "bloque-de-falda",
+      "nombre": "Bloque de falda",
+      "categoria": "bloque",
+      "categoria_label": "Bloques base",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": true
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": {
+          "claro": "espalda.svg",
+          "oscuro": "espalda_oscuro.svg"
+        }
+      }
+    },
+    {
+      "slug": "vestido-patinador",
+      "nombre": "Vestido patinador",
+      "categoria": "prenda",
+      "categoria_label": "Prendas",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": false
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": null
+      }
+    },
+    {
+      "slug": "shorts",
+      "nombre": "Shorts",
+      "categoria": "prenda",
+      "categoria_label": "Prendas",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": true
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": {
+          "claro": "espalda.svg",
+          "oscuro": "espalda_oscuro.svg"
+        }
+      }
+    },
+    {
+      "slug": "camiseta-de-natacion",
+      "nombre": "Camiseta de natación",
+      "categoria": "prenda",
+      "categoria_label": "Prendas",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": false
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": null
+      }
+    },
+    {
+      "slug": "short-de-bano",
+      "nombre": "Short de baño",
+      "categoria": "prenda",
+      "categoria_label": "Prendas",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": false
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": null
+      }
+    },
+    {
+      "slug": "camisa-de-botones-hombre",
+      "nombre": "Camisa de botones (hombre)",
+      "categoria": "prenda",
+      "categoria_label": "Prendas",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": true
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": {
+          "claro": "espalda.svg",
+          "oscuro": "espalda_oscuro.svg"
+        }
+      }
+    },
+    {
+      "slug": "camisa-de-botones-mujer",
+      "nombre": "Camisa de botones (mujer)",
+      "categoria": "prenda",
+      "categoria_label": "Prendas",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": true
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": {
+          "claro": "espalda.svg",
+          "oscuro": "espalda_oscuro.svg"
+        }
+      }
+    },
+    {
+      "slug": "mascota-de-peluche",
+      "nombre": "Mascota de peluche",
+      "categoria": "juguete",
+      "categoria_label": "Juguetes",
+      "tallas": "Única",
+      "vistas": {
+        "frente": true,
+        "espalda": false
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": null
+      }
+    },
+    {
+      "slug": "vestido-lencero",
+      "nombre": "Vestido lencero",
+      "categoria": "prenda",
+      "categoria_label": "Prendas",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": true
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": {
+          "claro": "espalda.svg",
+          "oscuro": "espalda_oscuro.svg"
+        }
+      }
+    },
+    {
+      "slug": "falda-historica-abierta",
+      "nombre": "Falda histórica abierta",
+      "categoria": "historico",
+      "categoria_label": "Históricos",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": false
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": null
+      }
+    },
+    {
+      "slug": "sudadera",
+      "nombre": "Sudadera",
+      "categoria": "prenda",
+      "categoria_label": "Prendas",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": false
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": null
+      }
+    },
+    {
+      "slug": "blusa-holagada",
+      "nombre": "Blusa holgada",
+      "categoria": "prenda",
+      "categoria_label": "Prendas",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": false
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": null
+      }
+    },
+    {
+      "slug": "camiseta",
+      "nombre": "Camiseta",
+      "categoria": "prenda",
+      "categoria_label": "Prendas",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": true
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": {
+          "claro": "espalda.svg",
+          "oscuro": "espalda_oscuro.svg"
+        }
+      }
+    },
+    {
+      "slug": "tunica-romana",
+      "nombre": "Túnica romana",
+      "categoria": "historico",
+      "categoria_label": "Históricos",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": false
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": null
+      }
+    },
+    {
+      "slug": "top-cruzado",
+      "nombre": "Top cruzado",
+      "categoria": "prenda",
+      "categoria_label": "Prendas",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": true
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": {
+          "claro": "espalda.svg",
+          "oscuro": "espalda_oscuro.svg"
+        }
+      }
+    },
+    {
+      "slug": "bloque-de-pantalon",
+      "nombre": "Bloque de pantalón",
+      "categoria": "bloque",
+      "categoria_label": "Bloques base",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": false
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": null
+      }
+    },
+    {
+      "slug": "top-ajustado",
+      "nombre": "Top ajustado",
+      "categoria": "prenda",
+      "categoria_label": "Prendas",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": true
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": {
+          "claro": "espalda.svg",
+          "oscuro": "espalda_oscuro.svg"
+        }
+      }
+    },
+    {
+      "slug": "corbata",
+      "nombre": "Corbata",
+      "categoria": "accesorio",
+      "categoria_label": "Accesorios",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": false
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": null
+      }
+    },
+    {
+      "slug": "top-con-costuras-princesa",
+      "nombre": "Top con costuras princesa",
+      "categoria": "prenda",
+      "categoria_label": "Prendas",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": true
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": {
+          "claro": "espalda.svg",
+          "oscuro": "espalda_oscuro.svg"
+        }
+      }
+    },
+    {
+      "slug": "ropa-interior-basica",
+      "nombre": "Ropa interior básica",
+      "categoria": "interior",
+      "categoria_label": "Ropa interior",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": true
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": {
+          "claro": "espalda.svg",
+          "oscuro": "espalda_oscuro.svg"
+        }
+      }
+    },
+    {
+      "slug": "ropa-interior-personalizable",
+      "nombre": "Ropa interior personalizable",
+      "categoria": "interior",
+      "categoria_label": "Ropa interior",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": true
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": {
+          "claro": "espalda.svg",
+          "oscuro": "espalda_oscuro.svg"
+        }
+      }
+    },
+    {
+      "slug": "chaleco",
+      "nombre": "Chaleco",
+      "categoria": "prenda",
+      "categoria_label": "Prendas",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": true
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": {
+          "claro": "espalda.svg",
+          "oscuro": "espalda_oscuro.svg"
+        }
+      }
+    },
+    {
+      "slug": "tabardo-medieval-abrigo",
+      "nombre": "Tabardo medieval (abrigo)",
+      "categoria": "historico",
+      "categoria_label": "Históricos",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": false
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": null
+      }
+    },
+    {
+      "slug": "pantalon-envolvente",
+      "nombre": "Pantalón envolvente",
+      "categoria": "prenda",
+      "categoria_label": "Prendas",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": false
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": null
+      }
+    },
+    {
+      "slug": "sudadera-sin-cremallera",
+      "nombre": "Sudadera sin cremallera",
+      "categoria": "prenda",
+      "categoria_label": "Prendas",
+      "tallas": "XS – XXL",
+      "vistas": {
+        "frente": true,
+        "espalda": true
+      },
+      "imagenes": {
+        "frente": {
+          "claro": "frente.svg",
+          "oscuro": "frente_oscuro.svg"
+        },
+        "espalda": {
+          "claro": "espalda.svg",
+          "oscuro": "espalda_oscuro.svg"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,240 @@
+/**
+ * Sastreria — País del visitante desde el navegador.
+ *
+ * Se usa como respaldo cuando el servidor no puede determinar el país de la
+ * petición (IP privada/local en localhost o Docker, o una VPN que solo afecta
+ * al navegador). Consulta la IP de salida real del navegador y la guarda en
+ * la cookie sastreria_browser_country; si el país resuelto cambia, recarga una
+ * vez. Si el servidor ya detectó un país extranjero, se respeta ese resultado.
+ */
+(function () {
+  'use strict';
+
+  var config = window.sastreriaGeo;
+  if (!config || !config.cookieName || !Array.isArray(config.endpoints) || !config.endpoints.length) {
+    return;
+  }
+  if (!window.fetch || typeof window.AbortController === 'undefined') {
+    return;
+  }
+
+  var cookieName = config.cookieName;
+  var endpoints = config.endpoints;
+  var resolvedCountry = String(config.country || '').toUpperCase();
+  var serverCountry = String(config.serverCountry || '').toUpperCase();
+  var domestic = Array.isArray(config.domesticCountries)
+    ? config.domesticCountries.map(function (country) {
+        return String(country).toUpperCase();
+      })
+    : [];
+  var cooldown = Number(config.reloadCooldown) || 30000;
+  var guardKey = 'sastreriaGeoReload:' + cookieName;
+
+  function isValidCountry(code) {
+    return /^[A-Z]{2}$/.test(code) && 'XX' !== code;
+  }
+
+  // Si la geolocalización del servidor ya resolvió un país extranjero,
+  // confiamos en ella y no consultamos APIs externas.
+  if (isValidCountry(serverCountry) && domestic.length && domestic.indexOf(serverCountry) === -1) {
+    return;
+  }
+
+  function setCookie(country) {
+    var cookie = cookieName + '=' + encodeURIComponent(country) + '; path=/; max-age=900; SameSite=Lax';
+    if ('https:' === window.location.protocol) {
+      cookie += '; Secure';
+    }
+    document.cookie = cookie;
+  }
+
+  function getCookie(name) {
+    var prefix = name + '=';
+    var parts = document.cookie ? document.cookie.split('; ') : [];
+
+    for (var i = 0; i < parts.length; i++) {
+      if (0 === parts[i].indexOf(prefix)) {
+        return decodeURIComponent(parts[i].slice(prefix.length));
+      }
+    }
+    return '';
+  }
+
+  function jsonpRequest(url) {
+    return new Promise(function (resolve) {
+      var callbackName = 'sastreriaJsonp' + Date.now() + Math.floor(Math.random() * 100000);
+      var script = document.createElement('script');
+      var timer = window.setTimeout(function () {
+        cleanup();
+        resolve(null);
+      }, 6000);
+
+      function cleanup() {
+        window.clearTimeout(timer);
+        try {
+          delete window[callbackName];
+        } catch (error) {
+          window[callbackName] = undefined;
+        }
+        if (script.parentNode) {
+          script.parentNode.removeChild(script);
+        }
+      }
+
+      window[callbackName] = function (data) {
+        cleanup();
+        resolve(data);
+      };
+      script.onerror = function () {
+        cleanup();
+        resolve(null);
+      };
+      script.async = true;
+      script.src = url + (url.indexOf('?') === -1 ? '?' : '&') + 'callback=' + encodeURIComponent(callbackName);
+      (document.head || document.getElementsByTagName('head')[0] || document.body).appendChild(script);
+    });
+  }
+
+  function fetchCountryViaServer() {
+    if (!config.locateUrl || !config.nonce) {
+      return Promise.resolve('');
+    }
+
+    return jsonpRequest('https://api.ipify.org?format=jsonp').then(function (data) {
+      var ip = data && data.ip;
+      if (!ip) {
+        return '';
+      }
+
+      var separator = config.locateUrl.indexOf('?') === -1 ? '?' : '&';
+      var locateUrl = config.locateUrl + separator +
+        'action=sastreria_locate_ip&ip=' + encodeURIComponent(ip) +
+        '&nonce=' + encodeURIComponent(config.nonce);
+
+      return fetch(locateUrl, {
+        credentials: 'same-origin',
+        cache: 'no-store'
+      })
+        .then(function (response) {
+          return response.ok ? response.json() : null;
+        })
+        .then(function (json) {
+          if (!json || !json.success || !json.data || !json.data.country) {
+            return '';
+          }
+          var country = String(json.data.country).toUpperCase();
+          return isValidCountry(country) ? country : '';
+        })
+        .catch(function () {
+          return '';
+        });
+    });
+  }
+
+  function fetchCountry() {
+    var index = 0;
+
+    function tryNext() {
+      if (index >= endpoints.length) {
+        return Promise.resolve('');
+      }
+
+      var endpoint = endpoints[index++];
+      var controller = new AbortController();
+      var timer = window.setTimeout(function () {
+        controller.abort();
+      }, 5000);
+
+      return fetch(endpoint, {
+        credentials: 'omit',
+        cache: 'no-store',
+        referrerPolicy: 'no-referrer',
+        signal: controller.signal
+      })
+        .then(function (response) {
+          window.clearTimeout(timer);
+          return response.ok ? response.text() : '';
+        })
+        .then(function (body) {
+          var country = '';
+          var data = null;
+
+          try {
+            data = body ? JSON.parse(body) : null;
+          } catch (error) {
+            data = null;
+          }
+
+          if (data) {
+            country = String(data.country || data.country_code || '').toUpperCase();
+          } else if (body) {
+            var match = body.match(/(?:^|\n)loc=([A-Za-z]{2})(?:\n|$)/);
+            if (match) {
+              country = match[1].toUpperCase();
+            }
+          }
+
+          return isValidCountry(country) ? country : tryNext();
+        })
+        .catch(function () {
+          window.clearTimeout(timer);
+          return tryNext();
+        });
+    }
+
+    return tryNext();
+  }
+
+  function applyCountry(country) {
+    // La cookie se refresca SIEMPRE con el país detectado ahora mismo, aunque
+    // el país resuelto por el servidor aún sea otro: así un cambio de VPN o
+    // de red nunca queda tapado por un valor anterior.
+    setCookie(country);
+
+    if (country === resolvedCountry) {
+      try {
+        window.sessionStorage.removeItem(guardKey);
+      } catch (error) {
+        // sessionStorage puede estar bloqueado; no es necesario para funcionar.
+      }
+      return;
+    }
+
+    var lastReload = 0;
+    try {
+      lastReload = parseInt(window.sessionStorage.getItem(guardKey) || '0', 10);
+    } catch (error) {
+      lastReload = 0;
+    }
+
+    if (lastReload && (Date.now() - lastReload) < cooldown) {
+      return;
+    }
+
+    try {
+      window.sessionStorage.setItem(guardKey, String(Date.now()));
+    } catch (error) {
+      // Si no hay sessionStorage, se recarga una vez y el servidor ya leerá la cookie.
+    }
+    window.location.reload();
+  }
+
+  fetchCountry()
+    .then(function (country) {
+      return country || fetchCountryViaServer();
+    })
+    .then(function (country) {
+      if (!country) {
+        return;
+      }
+      if (country === getCookie(cookieName) && country === resolvedCountry) {
+        try {
+          window.sessionStorage.removeItem(guardKey);
+        } catch (error) {
+          // sessionStorage puede estar bloqueado; no es necesario para funcionar.
+        }
+        return;
+      }
+      applyCountry(country);
+    });
+})();

@@ -1,0 +1,19 @@
+/*
+Theme Name:   Astra Child — Sastrería
+Theme URI:    https://sastreria.xyz/
+Description:  Tema hijo de Astra para el catálogo y la venta del Mega Paquete de 398 patrones de costura en PDF. Incluye catálogo de 73 diseños con bocetos, precios en COP/USD por país, motor de tasas y menú de administración Sastrería.
+Author:       Sastreria.xyz
+Author URI:   https://sastreria.xyz/
+Template:     astra
+Version:      1.0.0
+Requires at least: 6.0
+Tested up to: 6.8
+Requires PHP: 7.4
+License:      GNU General Public License v2 or later
+License URI:  http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain:  sastreria-child
+Tags:         custom-page-template, woocommerce, one-column
+*/
+
+/* Los estilos del tema están en assets/css/global.css y assets/css/sastreria.css.
+   Este archivo solo declara el tema hijo para que WordPress lo reconozca. */
